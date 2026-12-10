@@ -3,6 +3,27 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.1] - 2026-12-10
+
+Layout and navigation refinements on top of v2.1.0; security hardening, v1.83 data, rune formulas, save format v9, storage key, and old-link compatibility are unchanged unless listed below.
+
+### Changed
+
+- **Own-all-legendaries card.** Title changed to **“Own one of each legendary above”**. The completion card checks Groups 1–5 (all 15 legendaries); **Group 5 renders below the completion card**, separated from Groups 1–4. Completion card colouring uses Death-rune dark blue (`#0a2f5d`, accent `#3b5dc9`), replacing the previous gold-on-purple completion styling. Breakdown wording retains **+100%** completion.
+- **Floating Prism station card.** The separate **“Floating Prism cost”** panel is removed. Inside the Floating Prism max-level-station card, `‹` / `›` buttons sit left/right of the Floating Prism icon and cycle the cost shown. Cost renders in **three columns × two rows**, with `|` dividers, rather than a single overflowing row. Card widths adapt; Meteor and 2D Printer remain equal width and can be narrower, Floating Prism can be wider. 
+- **Minimum vs scan mode.** The Floating Prism card initially shows the **minimum total-rune cost across the three Prism-cycle phases** for one max-level Floating Prism. Using `‹` / `›` scans all three actual phase breakdowns and updates `S.tm.prismCycle`. The separate max-level-count input is removed: **selected counts as 1; unselected counts as none.** 
+- **Floating Prism cost includes** construction cost for Lvl2 Prism + Gravity Disruptor components; **Gravity Disruptor = 200 Cosmic Runes**. 
+- **Cycle note.** Before “Switch to Effective costs…”, Current Runes and Stations now says **“Floating Prism cost depends on the Prism cost cycle, select manually.”**
+- **i-popup information.** `Information` replaces **`Effective costs`** as the i-popup heading. **Legendaries ↔ Stations** toggles correctly. **Tercet** can be clicked in Legendaries view to cycle its three formula-derived combinations; `S.tm.prismCycle=0` remains the initial phase. **Floating Prism station cost** uses matching **3×2 rune grid** on wide screens; narrow screens revert to one column. 
+- **Service worker cache** bumped `time-travel-planner-v2.1.0` → `time-travel-planner-v2.1.1`.
+
+### Clarification needed (not silently guessed)
+
+- **Tercet source.** Formula-derived output was chosen. The separately listed `2400 Ice + 1000 Poison + 800 Blood + 1200 Moon + 500 Death + 1200 Cosmic` conflicts with output derived from the stated three Lvl1 Prism costs + `Tercet = 2 * Lvl2 Floating Prism` + 200 Cosmic Gravity Disruptor per construction; no unverified override was invented.
+- **Minimum vs arrow scan.** v2.1.1 offers initial **minimum-total** display + `‹` / `›` scanning, satisfying both readings. If you meant arrows should *only* scan phase-specific costs (with no minimum mode), that one-line change can be made.
+- **Death-rune colour shade.** `#0a2f5d` / `#3b5dc9` dark blue are used, matching colours in the Death rune artwork. Adjust if you have an exact palette token. 
+- **No rune totals outside the conflict above are changed in v2.1.1.**
+
 ## [v2.1.0] - 2026-12-09
 
 Security hardening plus NecroMerger v1.83 content: three new legendaries, station and rune updates, Floating Prism pricing, and shared-link compatibility.

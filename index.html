@@ -252,10 +252,11 @@ h2.sec{font-size:17px;margin:16px 0 4px}
 .cn{width:30px;height:30px;min-width:0;padding:0;text-align:center;background:#12051e;border:2px solid var(--edge-d);color:#fff;border-radius:5px;font-family:inherit;font-size:19px;font-weight:700}
 .cn:focus{outline:none;border-color:var(--pink)}
 .tc{font-size:17px;font-weight:700;color:var(--gold);height:1.2em}
-.comp{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--edge-d);border-radius:8px;padding:10px;margin-top:12px;background:#1d0f2e}
-.comp.on{border-color:var(--gold);box-shadow:0 0 12px #ffd25e88}
+.comp{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--death-blue-light);border-radius:8px;padding:10px;margin-top:12px;background:var(--death-blue);margin-bottom:12px}
+.comp.on{border-color:var(--death-blue-light);box-shadow:0 0 12px #3b5dc988}
 .comp-t{font-size:18px;font-weight:700}
-.comp.on .pill{background:var(--gold);border-color:var(--gold);color:#12051e}
+.comp.on .pill{background:var(--death-blue-light);border-color:var(--death-blue-light);color:#fff}
+:root{--death-blue:#0a2f5d;--death-blue-light:#3b5dc9}
 .flash{animation:flash 1.1s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--pink),0 0 18px var(--pink)}100%{box-shadow:0 0 0 2px #0007}}
 
@@ -333,6 +334,11 @@ body.lock{overflow:hidden}
 .lc-c.m{grid-row:2/4}
 .lc .rv{font-size:15px;font-weight:700;color:#fff;gap:3px}
 .lc .rv img{width:16px;height:16px}
+.lc-wide{grid-template-rows:20px minmax(20px,auto) minmax(20px,auto);min-height:0}
+.lc-grid{grid-column:2;grid-row:2/4;min-width:0;display:block;margin-top:1px}
+.lc-grid .rv{display:flex;align-items:center;min-width:0;margin:1px 0}
+@media(min-width:600px){.lc-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:6px;row-gap:2px;align-content:start}}
+@media(max-width:599px){.lc-grid{display:block}.lc-wide{display:block}.lc-wide>img{float:left;margin-right:5px}.lc-wide .lc-n{margin-bottom:4px}.lc-wide .lc-grid{overflow:visible}}
 #spend-grid{margin-top:14px}
 .ex-line .btn.sq{padding:0;width:46px;display:flex;align-items:center;justify-content:center}
 .ex-line .btn.sq svg{width:24px;height:22px}
@@ -450,12 +456,6 @@ header{background:radial-gradient(60% 100% at 22% 0%,#40205f 0%,rgba(26,15,43,0)
 .rin:focus{outline:none}
 .ri:focus-within{border-color:var(--pink)}
 .sk-grid{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.prism-panel{margin-top:10px;padding:10px;border:2px solid var(--edge);border-radius:8px;background:var(--panel-d)}
-.prism-field{display:flex;flex-direction:column;gap:5px;margin-top:8px;color:var(--gold);font-size:14px;font-weight:700}
-.prism-field select,.prism-field input{width:100%;padding:8px;border-radius:6px;border:1px solid var(--edge);background:#1d0f2e;color:var(--text);font:inherit;font-size:15px;min-width:0}
-.prism-cycle-row{display:flex;align-items:center;gap:8px;margin-top:10px;justify-content:center}
-.prism-cycle-row button{min-width:38px;padding:6px;border-radius:6px;border:1px solid var(--edge);background:var(--panel);color:#fff;font-size:22px;line-height:1}
-.prism-total{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:24px;min-width:0}
 .sk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#12051e;border:2px solid var(--edge-d);border-radius:6px;padding:6px 10px}
 .sk.on{border-color:var(--green);background:var(--green-d)}
 .sk>img.st{width:38px;height:38px;image-rendering:pixelated;flex:none}
@@ -511,6 +511,21 @@ header{background:radial-gradient(60% 100% at 22% 0%,#40205f 0%,rgba(26,15,43,0)
   #topbar .tabs{position:static;top:auto;margin:0;padding:6px 0 10px;background:none}
 }
 html,body,#rightcol{overflow-anchor:none}
+.sk-grid.has-fp{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.sk-grid.has-fp .sk{flex:1 1 110px;min-width:0}
+.sk-grid.has-fp .stn-meteor,.sk-grid.has-fp .stn-2dprinter{flex:1 1 105px;max-width:100%}
+.sk-grid.has-fp .fp-card{flex:1.45 1 225px;min-width:0;padding-left:4px;padding-right:4px}
+.fp-card{overflow:visible}
+.fp-icon-row{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0}
+.fp-station-icon{width:40px;height:40px;image-rendering:pixelated;flex:none;display:block}
+.fp-arrow{appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0;min-width:22px;width:22px;height:32px;color:var(--gold);font-size:24px;line-height:1;cursor:pointer;flex:none}
+.fp-arrow:hover,.fp-arrow:focus-visible{color:#fff;outline:1px solid var(--edge);outline-offset:2px}
+.fp-cost{display:block;width:100%;max-width:100%;white-space:normal;overflow:visible;min-height:0;margin-top:2px}
+.cost-3x2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:repeat(2,auto);align-items:center;justify-content:center;column-gap:4px;row-gap:3px;width:100%;min-width:0;margin-top:2px}
+.cost-col{display:flex;flex-direction:column;gap:3px;min-width:0;align-items:center;justify-content:center}
+.cost-col .rv{justify-content:center;min-width:0;white-space:nowrap;font-size:13px;gap:2px}
+.cost-col .rv img{width:14px;height:14px;flex:none}
+.cost-divider{color:var(--muted);font-weight:700;align-self:center;padding:0 1px}
 </style>
 </head>
 <body>
@@ -898,9 +913,7 @@ function restoreStoredState(){
   S.tm.leg=sanitizeCounts(tm.leg,legIds,legMax);S.tm.tare=sanitizeCounts(tm.tare,legIds,legMax);
   const runeKeys=RUNES.map(([k])=>k);S.tm.inv=sanitizeCounts(tm.inv,runeKeys,()=>1e9);
   const stnIds=STN.map(s=>s.id);S.tm.stn=sanitizeCounts(tm.stn,stnIds,()=>1,false);for(const k in S.tm.stn)if(!S.tm.stn[k])delete S.tm.stn[k];
-  S.tm.prismCycle=cleanInt(tm.prismCycle,0,2);S.tm.prismOwned=cleanInt(tm.prismOwned,0,99);
-  if(S.tm.stn.floatingprism&&!S.tm.prismOwned)S.tm.prismOwned=1;
-  if(S.tm.prismOwned>0)S.tm.stn.floatingprism=1;else delete S.tm.stn.floatingprism;
+  S.tm.prismCycle=cleanInt(tm.prismCycle,0,2);S.tm.prismOwned=S.tm.stn.floatingprism?1:0;
   if(!S.tm.tared)S.tm.tare={};
   if(bad)toast('Saved setup couldnâ€™t be read â€” invalid fields were reset')
 }
@@ -978,7 +991,7 @@ function breakdownHTML(){
 const RUNES=[['ice','Ice'],['poison','Poison'],['blood','Blood'],['moon','Moon'],['death','Death'],['cosmic','Cosmic']];
 function addCost(...cs){const o={};for(const c of cs){for(const k in (c||{}))o[k]=(o[k]||0)+(+c[k]||0)}return o}
 function prismCycle(){return cleanInt(S.tm&&S.tm.prismCycle,0,2)}
-function prismOwnedCount(){const tm=S.tm||{},stn=tm.stn||{};if(tm.prismOwned==null&&stn.floatingprism)return 1;return cleanInt(tm.prismOwned,0,99)}
+function prismOwnedCount(){const tm=S.tm||{},stn=tm.stn||{};return stn.floatingprism?1:0}
 function phaseAt(phase,n){const p=((+phase||0)%3+3)%3;return n==null?p:(p+n)%3}
 // Lvl1 Prism purchase cost cycle shown in-game; each Lvl2 Prism merges two Lvl1 Prisms.
 const PRISM_CYCLES=[{moon:300,ice:600},{death:250,poison:500},{cosmic:200,blood:400}];
@@ -1030,10 +1043,12 @@ function buildLeg(){
   <div class="rbar"><button class="mini" id="rn-eff" aria-pressed="false">Effective costs</button><span class="rbtns"><button class="mini" id="rn-tare">Tare</button></span></div>
   <p class="note" id="rn-mode"></p>
   <div class="rgrid">${RUNES.map(([k,n])=>`<button class="rc" data-runes="1" title="${n}">${runeImg(k)}<b id="rn-v-${k}">0</b></button>`).join('')}</div><p class="note rnote" id="rn-note"></p></div>`;
-  GROUP_IDS.forEach(g=>{
-    h+=`<div class="grp" id="lg-g-${g}" style="--gc:${GROUP_COL[g][0]};--gcbg:${GROUP_COL[g][1]}"><div class="grp-h"><div class="grp-t">Group ${g}<span class="dots">${[0,1,2].map(i=>`<i class="dot" id="lg-d-${g}-${i}"></i>`).join('')}</span></div><span class="pill" id="lg-s-${g}"></span></div>
-    <div class="tiles">${LEG.filter(l=>l.grp===g).map(tile).join('')}</div></div>`});
-  h+=`<div class="comp" id="lg-comp"><div><div class="comp-t">Own one of each Legendary</div><div class="note" id="lg-comp-n"></div></div><span class="pill" id="lg-comp-p"></span></div>
+  const renderGroup=g=>`<div class="grp" id="lg-g-${g}" style="--gc:${GROUP_COL[g][0]};--gcbg:${GROUP_COL[g][1]}"><div class="grp-h"><div class="grp-t">Group ${g}<span class="dots">${[0,1,2].map(i=>`<i class="dot" id="lg-d-${g}-${i}"></i>`).join('')}</span></div><span class="pill" id="lg-s-${g}"></span></div>
+    <div class="tiles">${LEG.filter(l=>l.grp===g).map(tile).join('')}</div></div>`;
+  const lastGroup=GROUP_IDS[GROUP_IDS.length-1];
+  GROUP_IDS.filter(g=>g!==lastGroup).forEach(g=>{h+=renderGroup(g)});
+  h+=`<div class="comp" id="lg-comp"><div><div class="comp-t">Own one of each legendary above</div><div class="note" id="lg-comp-n"></div></div><span class="pill" id="lg-comp-p"></span></div>
+  ${renderGroup(lastGroup)}
   <div class="actions"><button class="btn" id="lv100-btn">Level 100+ Options</button><button class="btn danger" id="lg-reset">Reset legendaries</button></div>`;
   $('tm-leg').innerHTML=h;
 }
@@ -1085,7 +1100,6 @@ oi.addEventListener('input',()=>{fitOther();const v=parseFloat(oi.value.replace(
 oi.addEventListener('focus',()=>setTimeout(()=>oi.select(),0));
 oi.addEventListener('blur',()=>{if(oi.value.trim()==='')S.tm.other=100;oi.value=fmtPct(S.tm.other);fitOther();updateTM();save()});
 oi.addEventListener('keydown',e=>{if(e.key==='Enter')oi.blur()});
-document.addEventListener('input',e=>{const el=e.target;if(el.id!=='prism-owned')return;const clean=el.value.replace(/\D/g,'').slice(0,2);if(clean!==el.value)el.value=clean;S.tm.prismOwned=cleanInt(parseInt(clean,10)||0,0,99);updInv();updateTM();save()});
 document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('cn')){const clean=el.value.replace(/\D/g,'');if(clean!==el.value)el.value=clean;
   {const id=el.dataset.leg,prev=S.tm.leg[id]|0;let v=Math.min(LEGMAX[id]||999,parseInt(clean,10)||0);if(v>prev&&!S.tm.ignoreCap){const c=capInfo();v=Math.min(v,Math.max(prev,c.yy-(c.xx-prev)))}if(clean!==''&&String(v)!==clean)el.value=String(v);S.tm.leg[el.dataset.leg]=v}updateTM();save()}});
 document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('cn')){const el=e.target;setTimeout(()=>el.select(),0)}});
@@ -1093,22 +1107,20 @@ document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classLi
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetFn)closeSheet();if(e.key==='Enter'&&e.target.id==='ex-load')$('ex-load-btn').click()});
 $('sheet-bg').onclick=closeSheet;$('sheet-x').onclick=closeSheet;
 document.addEventListener('change',e=>{if(e.target.id==='bd-inc'){S.incCur=e.target.checked;updateTM();save();if(sheetFn)$('sheet-body').innerHTML=sheetFn();renderSpend()}});
-document.addEventListener('change',e=>{if(e.target.id==='prism-cycle'){S.tm.prismCycle=cleanInt(+e.target.value,0,2);updInv();updateTM();save();if(sheetFn)$('sheet-body').innerHTML=sheetFn();if(typeof fitNames==='function')fitNames()}});
 document.addEventListener('click',ev=>{
-  const t=ev.target.closest('button');if(!t)return;
+  const t=ev.target.closest('button');
+  if(t&&t.classList.contains('fp-arrow')){ev.stopPropagation();shiftPrismCard(t.id==='fp-prev'?-1:1);return}
+  const fpCard=ev.target.closest('[data-stn-fp]');
+  if(!t){if(fpCard&&!ev.target.closest('input')){toggleFloatingPrism();}return}
+  if(fpCard&&!ev.target.closest('input')&&!ev.target.closest('.fp-arrow')){toggleFloatingPrism();return}
   if(t.id==='lv100-btn'){openSheet('Level 100+ Options',hackSheet);return}
   if(t.id==='lg-cap-btn'){openSheet('Legendaries',capSheet);return}
   if(t.dataset.tile){const k=t.dataset.tile;S.tm['tile'+k]=!tileSel(k);updateTM();save();$('sheet-body').innerHTML=sheetFn();return}
   if(t.id==='cap-ign'){S.tm.ignoreCap=!S.tm.ignoreCap;updateTM();save();$('sheet-body').innerHTML=sheetFn();return}
   if(t.dataset.hack){const l=+t.dataset.hack;S.tm.hack=(S.tm.hack|0)===l?l-1:l;updateTM();save();$('sheet-body').innerHTML=sheetFn();return}
   if(t.dataset.runes){openSheet('Current runes and stations',runeInvSheet);updInv();return}
-  if(t.dataset.stn){const id=t.dataset.stn;S.tm.stn=S.tm.stn||{};if(id==='floatingprism'){
-      if(S.tm.stn[id]){delete S.tm.stn[id];S.tm.prismOwned=0}else{S.tm.stn[id]=1;S.tm.prismOwned=Math.max(1,prismOwnedCount())}
-      updInv();updateTM();save();if(sheetFn)$('sheet-body').innerHTML=sheetFn();if(typeof fitNames==='function')fitNames();return
-    }
-    if(S.tm.stn[id])delete S.tm.stn[id];else S.tm.stn[id]=1;const on=!!S.tm.stn[id];t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);updInv();updateTM();save();return}
-  if(t.id==='prism-prev'||t.id==='prism-next'){S.tm.prismCycle=(prismCycle()+(t.id==='prism-prev'?2:1))%3;updInv();updateTM();save();if(sheetFn)$('sheet-body').innerHTML=sheetFn();if(typeof fitNames==='function')fitNames();return}
-  if(t.id==='inv-reset'){S.tm.inv={};S.tm.stn={};S.tm.prismOwned=0;S.tm.prismCycle=0;$('sheet-body').innerHTML=sheetFn();updInv();updateTM();save();return}
+  if(t.dataset.stn){const id=t.dataset.stn;S.tm.stn=S.tm.stn||{};if(S.tm.stn[id])delete S.tm.stn[id];else S.tm.stn[id]=1;const on=!!S.tm.stn[id];t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);updInv();updateTM();save();return}
+  if(t.id==='inv-reset'){S.tm.inv={};S.tm.stn={};S.tm.prismOwned=0;S.tm.prismCycle=0;prismCardView=null;$('sheet-body').innerHTML=sheetFn();updInv();updateTM();save();return}
   if(t.id==='pop-view'){popView=popView==='leg'?'stn':'leg';$('sheet-body').innerHTML=sheetFn();fitNames();return}
   if(t.id==='pop-eff'){S.tm.eff=!S.tm.eff;updateTM();save();$('sheet-body').innerHTML=sheetFn();fitNames();return}
   if(t.id==='export-btn'){S.ex.spoil=spoilersOpen;openSheet('Export',exportSheet);return}
@@ -1131,10 +1143,12 @@ document.addEventListener('click',ev=>{
   if(t.dataset.leg&&t.dataset.d){const id=t.dataset.leg;{const d=+t.dataset.d,cur=S.tm.leg[id]|0;if(d>0&&!S.tm.ignoreCap){const c=capInfo();if(c.xx>=c.yy)return}S.tm.leg[id]=Math.max(0,Math.min(LEGMAX[id]||999,cur+d))}updateTM();save();return}
   if(t.id==='lg-reset'){S.tm.leg={};updateTM();save();return}
   if(t.id==='rn-eff'){S.tm.eff=!S.tm.eff;updateTM();save();return}
-  if(t.id==='rn-eff-info'){popView='leg';openSheet('Effective costs',effSheet);return}
+  if(t.id==='rn-eff-info'){popView='leg';openSheet('Information',effSheet);return}
   if(t.id==='rn-tare'){if(S.tm.tared){S.tm.tared=false;S.tm.tare={}}else{S.tm.tared=true;S.tm.tare=Object.assign({},S.tm.leg)}updateTM();save();return}
 });
 
+
+document.addEventListener('click',e=>{const card=e.target.closest('.lc-prism');if(!card)return;S.tm.prismCycle=(prismCycle()+1)%3;prismCardView=S.tm.prismCycle;renderSheet();});
 
 /* ======== LIVE UPDATE (spender shards follow the calculator) ======== */
 function syncLive(){if(S.live){S.shards=calcTM().earn;const i=$('shards');if(document.activeElement!==i)i.value=S.shards?String(S.shards):''}}
@@ -1198,7 +1212,7 @@ function encodeState(){
     let prismPhase=0,prismMade=0;if(version===9){prismPhase=Number(r.r(2));prismMade=r.eg();if(prismPhase>2||prismMade>9999)return false}
     if(!r.done()||legs.some(n=>n>999)||(tare&&tare.some(n=>n>999)))return false;
     S.plan=plan;S.spend=spend;S.hist=[];S.live=live;if(!live)S.shards=shards;S.prior=0;S.cur=cur;S.incCur=inc;S.tm.tileStore=ts;S.tm.tileRift=tr;S.tm.ignoreCap=ig;
-    S.tm.hack=hack;S.tm.inv=inv||{};S.tm.stn=stn||{};S.tm.lvl=TM_LEVELS[li];S.tm.feats=fe;S.tm.other=ot/10;S.tm.eff=eff;S.tm.prismCycle=prismPhase;S.tm.prismOwned=prismMade;if(prismMade>0)S.tm.stn.floatingprism=1;
+    S.tm.hack=hack;S.tm.inv=inv||{};S.tm.stn=stn||{};S.tm.lvl=TM_LEVELS[li];S.tm.feats=fe;S.tm.other=ot/10;S.tm.eff=eff;S.tm.prismCycle=prismPhase;S.tm.prismOwned=(S.tm.stn.floatingprism||prismMade>0)?1:0;if(S.tm.prismOwned)S.tm.stn.floatingprism=1;else delete S.tm.stn.floatingprism;
     S.tm.leg={};LEG.forEach((l,i)=>{if(legs[i])S.tm.leg[l.id]=legs[i]});
     S.tm.tared=tared;S.tm.tare={};if(tare)LEG.forEach((l,i)=>{if(tare[i])S.tm.tare[l.id]=tare[i]});
     S.ex={names:!!(o&8),desc:!!(o&4),planner:!!(o&2),spoil:!!(o&1)};
@@ -1351,44 +1365,45 @@ function ownedRunes(){const o={};RUNES.forEach(([k])=>o[k]=Math.max(0,Math.floor
 function updInv(){const ow=ownedRunes();RUNES.forEach(([k])=>{const el=$('it-'+k);if(el)el.textContent=fmtRune(ow[k])})}
 function runeCostLabel(c){return RUNES.filter(([k])=>c[k]).map(([k,n])=>`${full(c[k])} ${n}`).join(' + ')||'None'}
 function runeCostHTML(c){return RUNES.filter(([k])=>c[k]).map(([k])=>`<span class="rv">${runeImg(k)}${full(c[k])}</span>`).join('')||'None'}
-function prismPanelHTML(){
-  const phase=prismCycle(),owned=prismOwnedCount(),total=fpL2Cost(phase);
-  const opts=PRISM_CYCLES.map((c,i)=>`<option value="${i}" ${i===phase?'selected':''}>${runeCostLabel(c)}</option>`).join('');
-  return `<div class="prism-panel" id="prism-panel">
-    <div class="bd-h" style="margin-top:0">Floating Prism cost</div>
-    <label class="prism-field">Currently shown Prism cost
-      <select id="prism-cycle" aria-label="Currently shown Prism cost">${opts}</select>
-    </label>
-    <label class="prism-field">Max-level Floating Prisms already have
-      <input id="prism-owned" type="text" inputmode="numeric" autocomplete="off" value="${owned}" placeholder="0" aria-label="Max-level Floating Prisms already have">
-    </label>
-    <div class="prism-cycle-row">
-      <button type="button" id="prism-prev" aria-label="Previous Prism cost">&#8249;</button>
-      <span class="prism-total" id="prism-fp-total" aria-label="Total rune amount for max Floating Prism">${runeCostHTML(total)}</span>
-      <button type="button" id="prism-next" aria-label="Next Prism cost">&#8250;</button>
-    </div>
-    <p class="note" style="margin:8px 0 0;font-size:13px">Total rune amount for max Floating Prism; arrows and dropdown check the three Prism-cycle possibilities. Gravity Disruptor cost (200 Cosmic) is included. Currently shown Prism cost = ${runeCostLabel(PRISM_CYCLES[phase])}.</p>
+function rvHTML(k,v){return `<span class="rv">${runeImg(k)}${full(v)}</span>`}
+function runeCostHTML3x2(c){const items=RUNES.filter(([k])=>c[k]).map(([k])=>rvHTML(k,c[k]));const cols=[];for(let i=0;i<3;i++)cols.push(items.slice(i*2,i*2+2).join(''));
+  return `<div class="cost-3x2" aria-label="Rune costs in three columns">${cols.map((col,i)=>`<span class="cost-col">${col||'&nbsp;'}</span>${i<2?'<span class="cost-divider">|</span>':''}`).join('')}</div>`}
+function totalRuneValue(c){return Object.values(c).reduce((a,v)=>a+(+v||0),0)}
+function fpL2CostMinimum(){let best=null,bestSum=Infinity;for(let phase=0;phase<3;phase++){const c=fpL2Cost(phase),sum=totalRuneValue(c);if(sum<bestSum){best=c;bestSum=sum}}return best||fpL2Cost(0)}
+let prismCardView=null; // null shows minimum across cycle; 0/1/2 scan possible phase
+function fpCardCost(){return prismCardView==null?fpL2CostMinimum():fpL2Cost(prismCardView)}
+function toggleFloatingPrism(){S.tm.stn=S.tm.stn||{};if(S.tm.stn.floatingprism){delete S.tm.stn.floatingprism;S.tm.prismOwned=0}else{S.tm.stn.floatingprism=1;S.tm.prismOwned=1}renderSheet()}
+function shiftPrismCard(dir){if(prismCardView==null)prismCardView=dir>0?0:2;else prismCardView=(prismCardView+dir+3)%3;S.tm.prismCycle=prismCardView;renderSheet()}
+function renderSheet(){if(!sheetFn)return;$('sheet-body').innerHTML=sheetFn();if(typeof fitNames==='function')fitNames();if(typeof updInv==='function')updInv();if(typeof updateTM==='function')updateTM();if(typeof save==='function')save()}
+function renderFloatingPrismCard(on){
+  const src=IMG['st_'+'floatingprism'];
+  return `<div class="sk stn-floatingprism fp-card ${on?'on':''}" id="fp-card" data-stn-fp="floatingprism" role="button" tabindex="0" aria-pressed="${on}" aria-label="Floating Prism, click to ${on?'remove from':'add to'} currently owned max-level stations">
+    <div class="fp-icon-row"><button type="button" class="fp-arrow fp-prev" id="fp-prev" aria-label="Previous Prism cost" title="Previous Prism cost">&#8249;</button><img class="px st fp-station-icon" src="${src}" alt=""><button type="button" class="fp-arrow fp-next" id="fp-next" aria-label="Next Prism cost" title="Next Prism cost">&#8250;</button></div>
+    <span class="sk-n">Floating Prism</span>
+    <span class="fp-cost sk-cs" id="fp-cost">${runeCostHTML3x2(fpCardCost())}</span>
   </div>`}
+
 function runeInvSheet(){
   const inv=S.tm.inv||{},sn=S.tm.stn||{};
   const rin=RUNES.map(([k,n])=>`<label class="ri"><img class="px" src="${IMG['rune_'+k]}" alt=""><input class="rin" data-rune="${k}" inputmode="numeric" autocomplete="off" value="${inv[k]||''}" placeholder="0" aria-label="${n} runes you have"></label>`).join('');
-  const stn=STN.map(s=>{const c=stnCost(s),on=s.id==='floatingprism'?prismOwnedCount()>0:!!sn[s.id];return `<button class="sk ${on?'on':''}" data-stn="${s.id}" aria-pressed="${on}"><img class="px st" src="${IMG['st_'+s.id]}" alt=""><span class="sk-n">${s.name}</span><span class="sk-cs">${RUNES.filter(([k])=>c[k]).map(([k])=>`<span class="rv">${runeImg(k)}${full(c[k])}</span>`).join('')}</span></button>`}).join('');
+  const stn=STN.map(s=>{if(s.id==='floatingprism')return renderFloatingPrismCard(!!sn[s.id]);const c=stnCost(s),on=!!sn[s.id];return `<button class="sk stn-${s.id} ${on?'on':''}" data-stn="${s.id}" aria-pressed="${on}"><img class="px st" src="${IMG['st_'+s.id]}" alt=""><span class="sk-n">${s.name}</span><span class="sk-cs">${RUNES.filter(([k])=>c[k]).map(([k])=>`<span class="rv">${runeImg(k)}${full(c[k])}</span>`).join('')}</span></button>`}).join('');
   return `<div class="bd-h" style="margin-top:0">Total Runes</div><div class="rgrid">${RUNES.map(([k])=>`<div class="rc">${runeImg(k)}<b id="it-${k}">0</b></div>`).join('')}</div>
   <div class="bd-h">Current Runes Input</div><div class="ri-grid">${rin}</div>
-  <div class="bd-h">Current Max Level Stations</div><div class="sk-grid">${stn}</div>
-  ${sn.floatingprism?prismPanelHTML():''}
-  <p class="note" style="margin:10px 0 0;font-size:14px">Switch to Effective costs to see these values reflected in the rune counts.</p>
+  <div class="bd-h">Current Max Level Stations</div><div class="sk-grid has-fp">${stn}</div>
+  <p class="note prism-cycle-note" style="margin:10px 0 0;font-size:14px">Floating Prism cost depends on the Prism cost cycle, select manually.</p>
+  <p class="note" style="margin:4px 0 0;font-size:14px">Switch to Effective costs to see these values reflected in the rune counts.</p>
   <button class="btn danger" id="inv-reset" style="margin-top:12px;width:100%">Reset</button>`}
 let popView='leg';
 function effSheet(){
   const rv=c=>`<span class="rv">${runeImg(c[0])}${full(c[1])}</span>`,st=popView==='stn';
   const legCosts=l=>RUNES.map(([k])=>k).filter(k=>runeCostOf(l.id)[k]).map(k=>[k,runeCostOf(l.id)[k]-(S.tm.eff?((stationCredit(l.id)||{})[k]||0):0)]);
   const stnCosts=l=>{const s=STN.find(x=>x.leg===l.id),c=S.tm.eff?stnEff(s):stnCost(s);return RUNES.map(([k])=>k).filter(k=>c[k]).map(k=>[k,c[k]])};
-  const card=l=>{const s=STN.find(x=>x.leg===l.id),cs=st?stnCosts(l):legCosts(l);
-    return `<div class="lc"><img class="px" src="${st?IMG['st_'+s.id]:IMG['leg_'+l.id]}" alt=""><div class="lc-n">${st?s.name:l.name}</div>${cs.length===1?`<div class="lc-c m">${rv(cs[0])}</div>`:cs.map(c=>`<div class="lc-c">${rv(c)}</div>`).join('')}</div>`};
+  const card=l=>{const s=STN.find(x=>x.leg===l.id),cs=st?stnCosts(l):legCosts(l),multi=st?s.id==='floatingprism':l.id==='tercet',cls=multi?' lc-wide lc-multi':'',prismCls=!st&&l.id==='tercet'?' lc-prism':(st&&s.id==='floatingprism'?' lc-fp':'');
+    const body=cs.length===1?`<div class="lc-c m">${rv(cs[0])}</div>`:multi?`<div class="lc-grid">${cs.map(c=>rv(c)).join('')}</div>`:cs.map(c=>`<div class="lc-c">${rv(c)}</div>`).join('');
+    return `<div class="lc${cls}${prismCls}"><img class="px" src="${st?IMG['st_'+s.id]:IMG['leg_'+l.id]}" alt=""><div class="lc-n">${st?s.name:l.name}</div>${body}</div>`};
   return `<div class="infotxt"><div class="popline">Tare: sets counts to zero</div><div class="popline">${S.tm.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</div></div>
   <div class="poprow"><button class="mini popeff" id="pop-eff" aria-pressed="${S.tm.eff?'true':'false'}">${S.tm.eff?'Effective costs':'Base costs'}</button><button class="mini" id="pop-view">${st?'Stations':'Legendaries'}</button></div>`+
-    GROUP_IDS.map(g=>`<div class="lc-row">${LEG.filter(l=>l.grp===g&&runeCostOf(l.id)).map(card).join('')}</div>`).join('');
+    GROUP_IDS.map(g=>`<div class="lc-row">${LEG.filter(l=>l.grp===g&&(st?STN.some(s=>s.leg===l.id):runeCostOf(l.id))).map(card).join('')}</div>`).join('');
 }
 const HACK_TIERS=[{cost:50,e:'+0 Â» +1'},{cost:150,e:'+1 Â» +2'},{cost:300,e:'+2 Â» +3'}];
 function hackSheet(){
@@ -1422,6 +1437,9 @@ render();
 </script>
 </body>
 </html>
+
+
+
 
 
 
