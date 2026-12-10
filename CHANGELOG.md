@@ -3,12 +3,35 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.3] - 2026-12-11
+
+**Effective costs no longer changes Group 5 legendaries or Meteor / 2D Printer / Floating Prism; base/effective outputs match.**
+
+### Changed
+
+- **Group 5 effective costs.** Singularity, Binary and Tercet render identical construction costs with **Base costs** or **Effective costs**. The free station received *after* construction cannot discount construction, and there is only one of each legendary; Group 4 (Cursed / Colossus / Infernal) remains unchanged. `stationCredit()` returns no per-legendary credit for Group 5, and `netRune` no longer applies a Tercet discount when Effective costs is on. Existing currently-entered rune/station accounting and Groups 1–4 discounts are not changed. Base-cost output, Floating Prism phase output, six-cell ordering, Tercet formula, saved data and shared links are unchanged; Effective-cost amounts change only by removing inapplicable discounts.
+- **Meteor.** Effective costs produces the same rune breakdown as Base costs; no level-1 Meteor discount is subtracted.
+- **2D Printer.** Effective costs produces the same rune breakdown as Base costs; no level-1 2D Printer discount is subtracted.
+- **Floating Prism.** Effective costs produces the same rune breakdown as Base costs; no level-1 Floating Prism discount is subtracted. All six rune cells, `Ice, Moon | Poison, Death | Blood, Cosmic`, `‹` / `›`, shared `S.tm.prismCycle`, and three actual Prism phases remain intact.
+- **Service worker cache** bumped `time-travel-planner-v2.1.2` → `time-travel-planner-v2.1.3`. No storage-key, save-format, shared-link, security, or game-data schema change.
+
+### Fixed
+
+- **UTF-8 mojibake.** Replaced accidental `â€™`, `â€”`, and `â†’` sequences in saved-data notices and calculation output with `’`, `—`, and `→`; scanned shipped source for common mojibake markers.
+
+### Verification
+
+- Source syntax check.
+- Browser checks in Chromium: per-card **Base costs ↔ Effective costs** equality for G4 `cursed` / `colossus` / `infernal`, G5 `singularity` / `binary` / `tercet`, and stations `meteor` / `2dprinter` / `floatingprism`; per-id `runesNeeded` equality for G4/G5 with no entered stock; `stnEff` equality for Meteor / 2D Printer / Floating Prism; Floating Prism six `.rv`, three `.cost-col`, two `.cost-divider`, and required rune order.
+- **Not verified:** Firefox / Safari / iOS / Android hardware, actual NecroMerger purchase checks, or physical-device rendering; prior version-specific Firefox / Android checks in v2.1.2 are not claimed as retested in v2.1.3.
+
 ## [v2.1.2] - 2026-12-11
 
 Layout corrections on top of v2.1.1; no rune formula, security, save-format, or other game-data change is intended. **Format-v8 / format-v9** shared setups remain readable; **G1–G4 completion output** intentionally corrects which legendaries are counted.
 
 ### Fixed
 
+- **Firefox / Android event reliability.** Shared `eventTarget()` normalises element / text-node event targets. Tercet + Floating Prism arrows call `preventDefault()` / `stopPropagation()`, guard `.lc-prism` clicks against arrow origin, and use `touch-action: manipulation`. **Floating Prism `.cost-3x2` always renders six cells**, including zero-valued rune components in Effective-costs mode; ordering + numeric values come from `stnCost` / `stnEff`, and `renderRuneCells3x2` is shared with Tercet. Source checks passed in Chromium + Firefox; **Chromium Android-emulation `.tap`**; **actual Firefox Android / Chrome Android needs device retest**. 
 - **UTF-8 repair.** Removed accidental Latin-1 mojibake; restored `»` / `·` in Planner and Spender experiment effects, selected/maxed states, progress lines, spending totals, invention copy, and Group-hack chips. Scanned shipped source for stray mojibake sequences.
 - **Group 5 layout matching.** Singularity / Binary have two stacked `.lc-c` costs, no `|`. Tercet + Floating Prism use `.lc-wide` + `.lc-multi` + `.cost-3x2`. Rune order for those two is **Ice, Moon | Poison, Death | Blood, Cosmic**. 
 - **Floating Prism Information sizing.** `.lc-fp` uses `.fp-station-icon`, matching Currently Stations Floating Prism **40 px**; `.fp-arrow` sizing is shared `.fp-arrow` sizing. 

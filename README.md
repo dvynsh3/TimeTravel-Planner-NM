@@ -22,7 +22,7 @@
 - **Spend a budget:** enter your current shards and the additional shards you expect (it can follow the calculator), tap experiments to buy them level by level, and be stopped before you overspend.
 - **Estimate shard yield:** combine Devourer max level, feat tier, legendaries and "Other" %, with a full breakdown and the amount needed to advance a level.
 - **See how many legendaries fit:** a counter such as (9/40) tracks the legendaries you chose against the tile limit for your run, with Store-O and Unstable Rift selectable.
-- **Plan legendaries and runes:** see the runes your legendaries need, including free stations (Effective costs) and a Tare button for what you already own.
+- **Plan legendaries and runes:** see the runes your legendaries need, including applicable free-station discounts (Effective costs) and a Tare button for what you already own. Group 5 construction and Meteor / 2D Printer / Floating Prism max-level-station costs are not reduced by Effective costs.
 - **Game v1.83 legendaries:** **Singularity**, **Binary** and **Tercet** are Group 5 additions, max one each, +50%; a +100% Group 5 bonus applies when all three are owned. **Singularity** uses Lvl2 Meteors; **Binary** uses Lvl2 2D Printers; **Tercet** uses two Lvl2 Floating Prisms. Their max-level station icons are Meteor, 2D Printer and Floating Prism.
 - **Floating Prism cost planning:** choose Floating Prism under Current Max Level Stations. In-card `‹` / `›` arrows cycle between the three actual Prism-cycle costs. Cost has three columns × two rows. Selected counts as one max-level Floating Prism; unselected counts as none. Tercet uses Lvl2 Prism + Gravity Disruptor; Gravity Disruptor costs 200 Cosmic Runes. See `CHANGELOG.md`.
 - **Record what you hold:** enter runes and max-level stations you already have so the counts shrink to what is still needed.
@@ -79,9 +79,9 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 - Tested on Chrome, Firefox and Safari. Game names and art belong to the NecroMerger developers (see THIRD_PARTY_NOTICES.md).
 - Where this tool differs from UncleMumble's spreadsheet: level 40 base shards are 275 here (confirmed in game; the sheet returns a different value because of a lookup error), and Split-O costs 20,000 (from the in-game screen) where the sheet says 25,000.
 - **Game v1.83 scope:** hacked station variants are excluded. Singularity, Binary and Tercet data follows the supplied v1.83 rules; in-game component ordering beyond those rules is not modelled. The Cursed, Colossus and Infernal ingredient-consumption limitation in v2.0.3 still applies; no claim is made for other groups.
-- **Floating Prism cost scope:** choose the currently shown Prism phase yourself; purchases made outside Floating Prism construction, existing Prism inventory, unrelated Prism purchases, and mixed purchasing schedules cannot be inferred. Single-Tercet and base multi-copy calculations are phase-aware; **Effective costs uses per-copy discounts + currently entered station/rune deductions and does not re-simulate every shared component purchase.** The three-way scan checks all phases; it does not optimise a schedule. Floating Prism selection counts as **one max-level Floating Prism; unselected counts as none**; it does not infer Lvl1 Prism purchases.
+- **Floating Prism cost scope:** choose the currently shown Prism phase yourself; purchases made outside Floating Prism construction, existing Prism inventory, unrelated Prism purchases, and mixed purchasing schedules cannot be inferred. Single-Tercet and base multi-copy calculations are phase-aware; **Effective costs applies currently entered station/rune deductions but no Floating Prism construction discount; Floating Prism base/effective construction costs match, and shared component purchases are not re-simulated.** The three-way scan checks all phases; it does not optimise a schedule. Floating Prism selection counts as **one max-level Floating Prism; unselected counts as none**; it does not infer Lvl1 Prism purchases.
 - **Security scope:** Content-Security-Policy here is a meta tag; `frame-ancestors`, `X-Content-Type-Options`, HSTS and `X-Frame-Options` need server response headers. CSP permits inline script/style because this remains one HTML file; it still blocks remote scripts, objects, frames, outbound connections and form submissions. Oversized/corrupt imports are rejected. Format-v8 readers cannot read format-v9 output.
-- This version was tested locally in Playwright Chromium; Firefox, Safari, iOS, Android hardware, fresh GitHub Pages deployment, and NecroMerger in-game verification remain unchecked in this session.
+- This version was tested locally in Chromium; Firefox, Safari, iOS, Android hardware, fresh GitHub Pages deployment, and NecroMerger in-game verification remain unchecked in this session.
 
 ## Privacy and data
 - Your setup is saved in your browser (local storage) on your own device.
@@ -93,10 +93,11 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 ## Evidence
 - 69 of 69 comparable random setups matched UncleMumble's spreadsheet Time Shard total exactly, and 48 of 48 matched its base rune totals, measured by an automated browser test against a LibreOffice recalculation of the sheet, on 2026-11-25, n=74 setups (5 level-40 setups excluded because of the sheet's lookup error). The test allowed for the Soul Stalker inconsistency in the spreadsheet. I also checked the shard amounts in the app against my own max level 50 and max level 60 runs. Those earlier checks predate v1.83 content in this v2.1.0 build.
 - v2.1.0 Playwright Chromium checks on 2026-12-09: rendering, v1.83 feat caps, Group 5 math, prism-cycle rune helpers, station icons/costs, old format-v8 + current format-v9 share-link compatibility, PNG export/re-import, malformed/oversize rejection, prototype-pollution + payload rejection, CSP, no external requests, offline reload, cache bump. Nothing was tested in-game.
+- v2.1.3 Chromium checks on 2026-12-11: extracted application + service-worker syntax, manifest JSON, source/security scans; Base↔Effective per-card equality for G4 `cursed` / `colossus` / `infernal`, G5 `singularity` / `binary` / `tercet`, and `meteor` / `2dprinter` / `floatingprism`; per-id `runesNeeded` equality with no entered stock; `stnEff` equality; all three Floating Prism phases; six `.rv`, three `.cost-col`, two `.cost-divider`; required `Ice, Moon | Poison, Death | Blood, Cosmic` order; no console errors. No Firefox / Safari / iOS / Android hardware retest or in-game verification in this session.
 - No usage numbers collected yet.
 
 ## Version history
-Latest: **v2.1.2** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
+Latest: **v2.1.3** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
 | Version | Date | What changed for the user |
 |---|---|---|
 | v1.0.0 | 2026-11-21 | First public site: installable, works offline |
@@ -108,6 +109,7 @@ Latest: **v2.1.2** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and
 | v2.1.0 | 2026-12-09 | Security hardening; game v1.83 Singularity/Binary/Tercet, Floating Prism pricing, feat tiers; format-v8 links preserved |
 | v2.1.1 | 2026-12-10 | Group ordering and colour; completion title; Floating Prism / Tercet cost layouts; Floating Prism in-card controls; i-popup station view; Information heading |
 | v2.1.2 | 2026-12-11 | G1–G4 completion count; restored station grid; last-row Floating Prism width; three-cycle costs; Information G5 layout and arrows; alignment |
+| v2.1.3 | 2026-12-11 | Effective costs no longer discounts Group 5 construction; Meteor / 2D Printer / Floating Prism match base costs |
 
 Earlier versions are archived builds restored from local backups; the source at each tag is the repository snapshot at upload, not the original code for that version. The v0.x entries in the changelog describe builds that no longer exist as files.
 

@@ -538,7 +538,7 @@ html,body,#rightcol{overflow-anchor:none}
 .fp-card{overflow:visible;align-self:start;justify-content:center;padding:7px 4px;gap:3px}.fp-card .sk-n{min-height:0}
 .fp-icon-row{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0}
 .fp-station-icon{width:40px;height:40px;image-rendering:pixelated;flex:none;display:block}
-.fp-arrow{appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0;min-width:22px;width:22px;height:32px;color:var(--gold);font-size:24px;line-height:1;cursor:pointer;flex:none}
+.fp-arrow{appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0;min-width:22px;width:22px;height:32px;color:var(--gold);font-size:24px;line-height:1;cursor:pointer;flex:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .fp-arrow:hover,.fp-arrow:focus-visible{color:#fff;outline:1px solid var(--edge);outline-offset:2px}
 .fp-cost{display:block;width:100%;max-width:100%;white-space:normal;overflow:visible;min-height:0;margin-top:2px}
 .cost-3x2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:repeat(2,auto);align-items:center;justify-content:center;column-gap:4px;row-gap:3px;width:100%;min-width:0;margin-top:2px}
@@ -710,6 +710,7 @@ const INVENTIONS=[
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
+function eventTarget(e){const t=e.target;return t&&t.nodeType===1?t:(t&&t.parentElement)||null}
 const fmt=n=>{
   if(n>=1e6&&Math.round(n/1e5)*1e5===n) return (Math.round(n/1e5)/10)+'m';
   if(n>=1000&&Math.round(n/100)*100===n) return (Math.round(n/100)/10)+'k';
@@ -734,7 +735,7 @@ try{
 let spoilersOpen=false; // never persisted: always closed on load
 const save=()=>{
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){
-    if(!storageWarned){storageWarned=true;toast('Couldnâ€™t save in this browser (storage full or blocked)')}
+    if(!storageWarned){storageWarned=true;toast('Couldn’t save in this browser (storage full or blocked)')}
   }
   const st=encodeState(),c=document.getElementById('ex-cur');if(c)c.value=shareLink(st);try{history.replaceState(null,'','#'+st)}catch(e){}const h=document.getElementById('helper-link');if(h)h.href=helperUrl()
 };
@@ -829,7 +830,7 @@ $('tab-tm').onclick=()=>goTab('tm');
 $('tab-spend').onclick=()=>goTab('spend');
 
 document.addEventListener('click',ev=>{
-  const t=ev.target.closest('button');if(!t)return;
+  const el=eventTarget(ev),t=el&&el.closest('button');if(!t)return;
   if(t.dataset.spoil!==undefined){spoilersOpen=t.dataset.spoil==='1';keepScroll(render);if(sheetFn)$('sheet-body').innerHTML=sheetFn();return}
   if(t.classList.contains('chip')&&!t.dataset.hack){
     const id=+t.dataset.id,l=+t.dataset.l;const cur=S.plan[id]||0;
@@ -908,8 +909,8 @@ function cleanBool(v,d=false){return typeof v==='boolean'?v:d}
 function sanitizeCounts(v,ids,maxFor,omitZero=true){const out={};if(!isObj(v))return out;for(const id of ids){if(!hasOwn(v,id))continue;const n=cleanInt(v[id],0,maxFor(id)||0);if(n>0||!omitZero)out[id]=n}return out}
 function restoreStoredState(){
   const raw=storedStateRaw;let bad=storedStateBad;
-  if(raw==null){if(bad)toast('Saved setup couldnâ€™t be read â€” starting with defaults');return}
-  if(!isObj(raw)||hasBadKeys(raw)){toast('Saved setup couldnâ€™t be read â€” starting with defaults');return}
+  if(raw==null){if(bad)toast('Saved setup couldn’t be read — starting with defaults');return}
+  if(!isObj(raw)||hasBadKeys(raw)){toast('Saved setup couldn’t be read — starting with defaults');return}
   const validMode=m=>m==='plan'||m==='tm'||m==='spend';
   if(raw.mode!==undefined&&!validMode(raw.mode))bad=true;
   if(raw.plan!==undefined&&!isObj(raw.plan))bad=true;
@@ -935,7 +936,7 @@ function restoreStoredState(){
   const stnIds=STN.map(s=>s.id);S.tm.stn=sanitizeCounts(tm.stn,stnIds,()=>1,false);for(const k in S.tm.stn)if(!S.tm.stn[k])delete S.tm.stn[k];
   S.tm.prismCycle=cleanInt(tm.prismCycle,0,2);S.tm.prismOwned=S.tm.stn.floatingprism?1:0;
   if(!S.tm.tared)S.tm.tare={};
-  if(bad)toast('Saved setup couldnâ€™t be read â€” invalid fields were reset')
+  if(bad)toast('Saved setup couldn’t be read — invalid fields were reset')
 }
 
 const trunc=(n,d)=>{const p=Math.pow(10,d);return Math.floor(n*p+1e-9)/p};
@@ -992,7 +993,7 @@ function breakdownHTML(){
   const row=(a,b,c='')=>`<div class="bd ${c}"><span>${a}</span><b>${b}</b></div>`;
   let h=`<div class="bd-total">${shardImg()}<b>${full(r.total)}</b></div><div class="note">Time Shards, rounded down</div>`;
   const ex=r.exact,exs=Number.isInteger(ex)?full(ex):ex.toLocaleString('en-US',{maximumFractionDigits:2});
-  h+=`<div class="bd-calc">${full(r.base)} x ${fmtMul(r.fm/100)} x ${fmtMul(lg.pct/100)} x ${fmtMul(r.other/100)}<br>= ${exs}${Number.isInteger(ex)?'':' â†’ '+full(r.earn)}${r.cur?`<br>+ ${full(r.cur)} current = ${full(r.total)}`:''}</div>`;
+  h+=`<div class="bd-calc">${full(r.base)} x ${fmtMul(r.fm/100)} x ${fmtMul(lg.pct/100)} x ${fmtMul(r.other/100)}<br>= ${exs}${Number.isInteger(ex)?'':' → '+full(r.earn)}${r.cur?`<br>+ ${full(r.cur)} current = ${full(r.total)}`:''}</div>`;
   h+=`<label class="bd-inc${r.curAll?'':' off'}"><input type="checkbox" id="bd-inc" ${S.incCur!==false?'checked':''} ${r.curAll?'':'disabled'}><span>include current time shards</span></label>`;
   h+=`<div class="bd-h">Devourer</div>`+row(`Max Lvl ${t.lvl}`,full(r.base));
   h+=`<div class="bd-h">Feats</div>`+row(`Tier ${t.feats}`,`100% + ${t.feats} x 10% = ${r.fm}%`);
@@ -1022,7 +1023,7 @@ function fpL2Cost(phase){return addCost(fp1Cost(phase),fp1Cost(phase+2))} // one
 function tercetCostForPhase(phase){return addCost(fpL2Cost(phase),fpL2Cost(phase+1))} // FP + next FP in the three-cycle; two max-level Floating Prisms
 function tercetGrossCost(k,phase){const cs=[];for(let i=0;i<k;i++)cs.push(tercetCostForPhase(phase+i*8));return addCost(...cs)}
 function runeCostOf(id){if(id==='tercet')return tercetCostForPhase(prismCycle());return RUNE_COST[id]||{}}
-function stationCredit(id){if(id==='tercet')return fp1Cost(prismCycle());return STATION[id]||{}}
+function stationCredit(id){const l=LEG.find(x=>x.id===id);if(l&&l.grp===LAST_GROUP)return {};return STATION[id]||{}} // no discounted construction for Group 5
 
 const RUNE_COST={lich:{ice:640},gorgon:{poison:640},harpy:{blood:640},reaper:{ice:1600,moon:640},cyclops:{poison:1600,moon:640},archdemon:{blood:960,death:960},
  robochicken:{ice:960,poison:480},shieldbot:{cosmic:640},soulstalker:{death:800,cosmic:800},
@@ -1031,16 +1032,15 @@ const RUNE_COST={lich:{ice:640},gorgon:{poison:640},harpy:{blood:640},reaper:{ic
  // v1.83: appended IDs preserve existing packed order. Full Floating Prism chain is computed in tercetCostForPhase().
  singularity:{cosmic:1600,moon:1600},binary:{poison:3600,ice:3600},tercet:tercetCostForPhase(0)};
 const runeImg=k=>`<img class="px" src="${IMG['rune_'+k]}" alt="">`;
-// the level-1 station each legendary gives for free (what it would have cost in runes).
+// the level-1 station each legendary gives for free (what it would have cost in runes); Group 5 gives no construction discount.
 const STATION={lich:{ice:20},gorgon:{poison:20},harpy:{blood:20},reaper:{ice:50,moon:20},cyclops:{poison:50,moon:20},archdemon:{blood:30,death:30},
- robochicken:{ice:30,poison:15},shieldbot:{cosmic:20},soulstalker:{death:200,cosmic:200},
- singularity:{cosmic:400,moon:400},binary:{poison:900,ice:900},tercet:{}}; // Tercet uses dynamic stationCredit() for Floating Prism L1.
+ robochicken:{ice:30,poison:15},shieldbot:{cosmic:20},soulstalker:{death:200,cosmic:200}};
 /* Runes still needed to go from the tared count t to the planned count n.
    Each legendary made spawns a free station, usable by the NEXT one of its kind, so with Effective costs on the
    first one made costs the full amount and every later one costs base minus the free station.
    Going below the tare gives runes back: the discounted ones first, the full-cost first one last. */
 function netRune(id,rt,n,t){n=+n||0;t=+t||0;
-  if(id==='tercet'&&!S.tm.eff){ // Prism's purchase cost cycles; recompute per Tercet instead of reusing a fixed per-copy price.
+  if(id==='tercet'){ // Prism's purchase cost cycles; recompute per Tercet instead of reusing a fixed per-copy price. No Group 5 station discount.
     if(n>t)return tercetGrossCost(n-t,prismCycle())[rt]||0;
     if(n<t){const j=t-n;return -(tercetGrossCost(j,prismCycle()-j*8)[rt]||0)}
     return 0}
@@ -1127,11 +1127,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetFn)closeSheet(
 $('sheet-bg').onclick=closeSheet;$('sheet-x').onclick=closeSheet;
 document.addEventListener('change',e=>{if(e.target.id==='bd-inc'){S.incCur=e.target.checked;updateTM();save();if(sheetFn)$('sheet-body').innerHTML=sheetFn();renderSpend()}});
 document.addEventListener('click',ev=>{
-  const t=ev.target.closest('button');
-  if(t&&t.classList.contains('fp-arrow')){ev.stopPropagation();const dir=t.dataset.prismShift!=null?+t.dataset.prismShift:(t.id==='fp-prev'?-1:1);shiftPrismCard(dir);return}
-  const fpCard=ev.target.closest('[data-stn-fp]');
-  if(!t){if(fpCard&&!ev.target.closest('input')){toggleFloatingPrism();}return}
-  if(fpCard&&!ev.target.closest('input')&&!ev.target.closest('.fp-arrow')){toggleFloatingPrism();return}
+  const el=eventTarget(ev),t=el&&el.closest('button');
+  if(t&&t.classList.contains('fp-arrow')){ev.preventDefault();ev.stopPropagation();const dir=t.dataset.prismShift!=null?+t.dataset.prismShift:(t.id==='fp-prev'?-1:1);shiftPrismCard(dir);return}
+  const fpCard=el&&el.closest('[data-stn-fp]');
+  if(!t){if(fpCard&&!(el&&el.closest('input'))){toggleFloatingPrism();}return}
+  if(fpCard&&!(el&&el.closest('input'))&&!(el&&el.closest('.fp-arrow'))){toggleFloatingPrism();return}
   if(t.id==='lv100-btn'){openSheet('Level 100+ Options',hackSheet);return}
   if(t.id==='lg-cap-btn'){openSheet('Legendaries',capSheet);return}
   if(t.dataset.tile){const k=t.dataset.tile;S.tm['tile'+k]=!tileSel(k);updateTM();save();$('sheet-body').innerHTML=sheetFn();return}
@@ -1167,7 +1167,7 @@ document.addEventListener('click',ev=>{
 });
 
 
-document.addEventListener('click',e=>{if(e.target.closest('.fp-arrow'))return;const card=e.target.closest('.lc-prism');if(!card)return;shiftPrismCard(1);});
+document.addEventListener('click',e=>{const el=eventTarget(e);if(!el)return;if(el.closest('.fp-arrow'))return;const card=el.closest('.lc-prism');if(!card)return;shiftPrismCard(1);});
 
 /* ======== LIVE UPDATE (spender shards follow the calculator) ======== */
 function syncLive(){if(S.live){S.shards=calcTM().earn;const i=$('shards');if(document.activeElement!==i)i.value=S.shards?String(S.shards):''}}
@@ -1378,7 +1378,8 @@ const STN=[{id:'grave',name:'Grave',leg:'lich',max:5},{id:'cupboard',name:'Suppl
  {id:'meteor',name:'Meteor',leg:'singularity',max:5},{id:'2dprinter',name:'2D Printer',leg:'binary',max:5},{id:'floatingprism',name:'Floating Prism',leg:'tercet',max:5}];
 // cost of one max level station: level 1 cost, doubling every level
 const stnCost=s=>{if(s.leg==='tercet')return fpL2Cost(prismCycle());const src=RUNE_COST[s.leg]||{},o={};for(const k in src)o[k]=src[k]/2;return o};
-const stnEff=s=>{const b=stnCost(s),o={},f=stationCredit(s.leg);for(const k in b)o[k]=b[k]-((f[k]||0));return o};
+const NO_EFFECTIVE_STN=new Set(['meteor','2dprinter','floatingprism']);
+const stnEff=s=>{if(NO_EFFECTIVE_STN.has(s.id))return stnCost(s);const b=stnCost(s),o={},f=stationCredit(s.leg);for(const k in b)o[k]=b[k]-((f[k]||0));return o};
 function ownedRunes(){const o={};RUNES.forEach(([k])=>o[k]=Math.max(0,Math.floor((S.tm.inv||{})[k]||0)));
   const sn=S.tm.stn||{};STN.forEach(s=>{const count=s.id==='floatingprism'?prismOwnedCount():(sn[s.id]?1:0);if(count){const c=stnCost(s);for(const k in c)o[k]=(o[k]||0)+c[k]*count}});return o}
 function updInv(){const ow=ownedRunes();RUNES.forEach(([k])=>{const el=$('it-'+k);if(el)el.textContent=fmtRune(ow[k])})}
@@ -1416,8 +1417,8 @@ function runeInvSheet(){
 let popView='leg';
 function effSheet(){
   const rv=c=>`<span class="rv">${runeImg(c[0])}${full(c[1])}</span>`,st=popView==='stn';
-  const legCosts=l=>RUNES.map(([k])=>k).filter(k=>runeCostOf(l.id)[k]).map(k=>[k,runeCostOf(l.id)[k]-(S.tm.eff?((stationCredit(l.id)||{})[k]||0):0)]);
-  const stnCosts=l=>{const s=STN.find(x=>x.leg===l.id),c=S.tm.eff?stnEff(s):stnCost(s);return RUNES.map(([k])=>k).filter(k=>c[k]).map(k=>[k,c[k]])};
+  const legCosts=l=>{const cost=runeCostOf(l.id),discount=(S.tm.eff&&l.grp!==LAST_GROUP)?(stationCredit(l.id)||{}):{};return RUNES.map(([k])=>k).filter(k=>cost[k]).map(k=>[k,cost[k]-(discount[k]||0)])};
+  const stnCosts=l=>{const s=STN.find(x=>x.leg===l.id),applyEffective=S.tm.eff&&!NO_EFFECTIVE_STN.has(s.id),c=applyEffective?stnEff(s):stnCost(s),allRuneCells=s.id==='floatingprism';return RUNES.map(([k])=>k).filter(k=>allRuneCells||c[k]).map(k=>[k,c[k]||0])};
   const card=l=>{const s=STN.find(x=>x.leg===l.id),cs=st?stnCosts(l):legCosts(l),isFP=st&&s.id==='floatingprism',isTercet=!st&&l.id==='tercet',multi=isFP||isTercet,cls=multi?' lc-wide lc-multi':'',prismCls=isTercet?' lc-prism':(isFP?' lc-fp lc-prism-cycle':'');
     const body=cs.length===1?`<div class="lc-c m">${rv(cs[0])}</div>`:multi?renderRuneCells3x2(((isFP||isTercet)?orderRuneEntries(cs):cs).map(c=>rv(c))):cs.map(c=>`<div class="lc-c">${rv(c)}</div>`).join('');
     const name=st?(s?s.name:l.name):l.name,imgSrc=st?IMG['st_'+(s?s.id:'')]:IMG['leg_'+l.id],img=`<img class="px" src="${imgSrc}" alt="">`,idClass=' stn-'+(st&&s?s.id:l.id)+(isFP?' fp-card':'');
