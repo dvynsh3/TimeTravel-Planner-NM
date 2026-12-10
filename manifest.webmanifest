@@ -2,6 +2,7 @@
   "name": "Time-Travel Planner",
   "short_name": "Time-Travel",
   "description": "Time Shard calculator and planner for NecroMerger",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

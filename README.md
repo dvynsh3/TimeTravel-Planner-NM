@@ -23,6 +23,8 @@
 - **Estimate shard yield:** combine Devourer max level, feat tier, legendaries and "Other" %, with a full breakdown and the amount needed to advance a level.
 - **See how many legendaries fit:** a counter such as (9/40) tracks the legendaries you chose against the tile limit for your run, with Store-O and Unstable Rift selectable.
 - **Plan legendaries and runes:** see the runes your legendaries need, including free stations (Effective costs) and a Tare button for what you already own.
+- **Game v1.83 legendaries:** **Singularity**, **Binary** and **Tercet** are Group 5 additions, max one each, +50%; a +100% Group 5 bonus applies when all three are owned. **Singularity** uses Lvl2 Meteors; **Binary** uses Lvl2 2D Printers; **Tercet** uses two Lvl2 Floating Prisms. Their max-level station icons are Meteor, 2D Printer and Floating Prism.
+- **Floating Prism cost planning:** choose Floating Prism under Current Max Level Stations. Set the Prism cost currently shown in-game and how many max-level Floating Prisms you already have. A three-way dropdown or arrows checks the three-cycle Prism costs; Tercet uses Lvl2 Prism + Gravity Disruptor; Gravity Disruptor costs 200 Cosmic Runes. See `CHANGELOG.md` for exact costs and scope.
 - **Record what you hold:** enter runes and max-level stations you already have so the counts shrink to what is still needed.
 - **Share a setup:** copy a link, or export a PNG dashboard that carries your save inside it. Load back either by pasting, uploading or dragging the image onto the page.
 - **Work with the community planner:** paste a Drallieiv Helper link to load its selection, or open the helper with your current picks.
@@ -58,8 +60,10 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 | One static HTML file | A hosted app or app-store build | It can be hosted free and added to the home screen. |
 | The share link carries the whole setup | A separate code to copy and paste | The link is the thing people actually share and open. |
 | A compact packed save string | Readable text | It had to stay short enough for links and PNG filenames. |
+| Save format v9 with old format-v8 reading | Rebuilding all old links/PNGs | Security release and v1.83 additions can preserve old shared setups; new legendaries default to unselected. |
 | Level 100+ content hidden by default | Showing everything | The game contains spoilers past level 100. |
 | Read and write Drallieiv Helper links | Own format only | Selections carry across both tools. |
+| Meta CSP + explicit import/storage validation | Relying on no injected content | One static file cannot set response headers; defence in depth blocks remote scripts/objects/frames/outbound connections and rejects hostile saved/shared data. Inline script/style remains necessary; no server-side header hardening is available on Pages. |
 | Check results against community sources | Trusting my own formulas | See Evidence. |
 
 **What I left out on purpose**
@@ -74,20 +78,25 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 - Exporting a PNG may not download inside some in-app browsers. Use a normal browser.
 - Tested on Chrome, Firefox and Safari. Game names and art belong to the NecroMerger developers (see THIRD_PARTY_NOTICES.md).
 - Where this tool differs from UncleMumble's spreadsheet: level 40 base shards are 275 here (confirmed in game; the sheet returns a different value because of a lookup error), and Split-O costs 20,000 (from the in-game screen) where the sheet says 25,000.
+- **Game v1.83 scope:** hacked station variants are excluded. Singularity, Binary and Tercet data follows the supplied v1.83 rules; in-game component ordering beyond those rules is not modelled. The Cursed, Colossus and Infernal ingredient-consumption limitation in v2.0.3 still applies; no claim is made for other groups.
+- **Floating Prism cost scope:** choose the currently shown Prism phase yourself; purchases made outside Floating Prism construction, existing Prism inventory, unrelated Prism purchases, and mixed purchasing schedules cannot be inferred. Single-Tercet and base multi-copy calculations are phase-aware; **Effective costs uses per-copy discounts + currently entered station/rune deductions and does not re-simulate every shared component purchase.** The three-way scan checks all phases; it does not optimise a schedule. The owned-count field counts max-level Floating Prisms, not Lvl1 Prism purchases.
+- **Security scope:** Content-Security-Policy here is a meta tag; `frame-ancestors`, `X-Content-Type-Options`, HSTS and `X-Frame-Options` need server response headers. CSP permits inline script/style because this remains one HTML file; it still blocks remote scripts, objects, frames, outbound connections and form submissions. Oversized/corrupt imports are rejected. Format-v8 readers cannot read format-v9 output.
+- This version was tested locally in Playwright Chromium; Firefox, Safari, iOS, Android hardware, fresh GitHub Pages deployment, and NecroMerger in-game verification remain unchecked in this session.
 
 ## Privacy and data
 - Your setup is saved in your browser (local storage) on your own device.
-- The page makes no network requests of its own after loading: no analytics, no accounts, no external fonts.
-- A link or PNG contains your setup but nothing is uploaded anywhere. The Load button reads the clipboard only when you tap it.
+- The page makes no network requests of its own after loading: no analytics, no accounts, no external fonts. Content-Security-Policy enforces `connect-src 'none'`; remote scripts, frames, objects, form submissions and `<base>` hijacking are blocked.
+- A link or PNG contains your setup but nothing is uploaded anywhere. The Load button reads the clipboard only when you tap it. Imports are treated as untrusted data, with size/format checks, strict parsing and an allow-list. Corrupt or unsafe saved data is discarded; storage failures are shown.
 - Links to the wiki, Drallieiv Helper and the spreadsheet open other sites.
 - Works offline after the first load. It is served by GitHub Pages.
 
 ## Evidence
-- 69 of 69 comparable random setups matched UncleMumble's spreadsheet Time Shard total exactly, and 48 of 48 matched its base rune totals, measured by an automated browser test against a LibreOffice recalculation of the sheet, on 2026-11-25, n=74 setups (5 level-40 setups excluded because of the sheet's lookup error). The test allowed for the Soul Stalker inconsistency in the spreadsheet. I also checked the shard amounts in the app against my own max level 50 and max level 60 runs.
+- 69 of 69 comparable random setups matched UncleMumble's spreadsheet Time Shard total exactly, and 48 of 48 matched its base rune totals, measured by an automated browser test against a LibreOffice recalculation of the sheet, on 2026-11-25, n=74 setups (5 level-40 setups excluded because of the sheet's lookup error). The test allowed for the Soul Stalker inconsistency in the spreadsheet. I also checked the shard amounts in the app against my own max level 50 and max level 60 runs. Those earlier checks predate v1.83 content in this v2.1.0 build.
+- v2.1.0 Playwright Chromium checks on 2026-12-09: rendering, v1.83 feat caps, Group 5 math, prism-cycle rune helpers, station icons/costs, old format-v8 + current format-v9 share-link compatibility, PNG export/re-import, malformed/oversize rejection, prototype-pollution + payload rejection, CSP, no external requests, offline reload, cache bump. Nothing was tested in-game.
 - No usage numbers collected yet.
 
 ## Version history
-Latest: **v2.0.3** (2026-11-28). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
+Latest: **v2.1.0** (2026-12-09). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
 | Version | Date | What changed for the user |
 |---|---|---|
 | v1.0.0 | 2026-11-21 | First public site: installable, works offline |
@@ -96,6 +105,7 @@ Latest: **v2.0.3** (2026-11-28). Full detail in [CHANGELOG.md](CHANGELOG.md) and
 | v1.6.0 | 2026-11-23 | Level 100+ options, rune stock, legendary limits |
 | v1.9.0 | 2026-11-25 | Free-station rune costs follow the game |
 | v2.0.0 | 2026-11-27 | Legendary tile limit counter and current shards in the Spender |
+| v2.1.0 | 2026-12-09 | Security hardening; game v1.83 Singularity/Binary/Tercet, Floating Prism pricing, feat tiers; format-v8 links preserved |
 
 Earlier versions are archived builds restored from local backups; the source at each tag is the repository snapshot at upload, not the original code for that version. The v0.x entries in the changelog describe builds that no longer exist as files.
 
@@ -124,6 +134,7 @@ Opening `index.html` directly also works, but offline support only activates ove
 | `sw.js` | Offline support |
 | `og-image.png` | Link preview image |
 | `docs/screenshots/` | Images used in this README |
+| `CHANGELOG.md` | Version history, security changes, compatibility and known scope |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | Licences and credits |
 
