@@ -1,5 +1,5 @@
 // Network-first service worker: always tries the latest version, falls back to the cache when offline.
-const CACHE = 'time-travel-planner-v2.1.1';
+const CACHE = 'time-travel-planner-v2.1.2';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 const cachePut = (request, response) => caches.open(CACHE).then(c => c.put(request, response)).catch(() => {});
 

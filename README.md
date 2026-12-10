@@ -24,7 +24,7 @@
 - **See how many legendaries fit:** a counter such as (9/40) tracks the legendaries you chose against the tile limit for your run, with Store-O and Unstable Rift selectable.
 - **Plan legendaries and runes:** see the runes your legendaries need, including free stations (Effective costs) and a Tare button for what you already own.
 - **Game v1.83 legendaries:** **Singularity**, **Binary** and **Tercet** are Group 5 additions, max one each, +50%; a +100% Group 5 bonus applies when all three are owned. **Singularity** uses Lvl2 Meteors; **Binary** uses Lvl2 2D Printers; **Tercet** uses two Lvl2 Floating Prisms. Their max-level station icons are Meteor, 2D Printer and Floating Prism.
-- **Floating Prism cost planning:** choose Floating Prism under Current Max Level Stations. In-card `‹` / `›` arrows check the three Prism-cycle costs; initial view shows the minimum total-rune cost across the cycle. Cost has three columns × two rows. Selected counts as one max-level Floating Prism; unselected counts as none. Tercet uses Lvl2 Prism + Gravity Disruptor; Gravity Disruptor costs 200 Cosmic Runes. See `CHANGELOG.md`.
+- **Floating Prism cost planning:** choose Floating Prism under Current Max Level Stations. In-card `‹` / `›` arrows cycle between the three actual Prism-cycle costs. Cost has three columns × two rows. Selected counts as one max-level Floating Prism; unselected counts as none. Tercet uses Lvl2 Prism + Gravity Disruptor; Gravity Disruptor costs 200 Cosmic Runes. See `CHANGELOG.md`.
 - **Record what you hold:** enter runes and max-level stations you already have so the counts shrink to what is still needed.
 - **Share a setup:** copy a link, or export a PNG dashboard that carries your save inside it. Load back either by pasting, uploading or dragging the image onto the page.
 - **Work with the community planner:** paste a Drallieiv Helper link to load its selection, or open the helper with your current picks.
@@ -79,7 +79,7 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 - Tested on Chrome, Firefox and Safari. Game names and art belong to the NecroMerger developers (see THIRD_PARTY_NOTICES.md).
 - Where this tool differs from UncleMumble's spreadsheet: level 40 base shards are 275 here (confirmed in game; the sheet returns a different value because of a lookup error), and Split-O costs 20,000 (from the in-game screen) where the sheet says 25,000.
 - **Game v1.83 scope:** hacked station variants are excluded. Singularity, Binary and Tercet data follows the supplied v1.83 rules; in-game component ordering beyond those rules is not modelled. The Cursed, Colossus and Infernal ingredient-consumption limitation in v2.0.3 still applies; no claim is made for other groups.
-- **Floating Prism cost scope:** choose the currently shown Prism phase yourself; purchases made outside Floating Prism construction, existing Prism inventory, unrelated Prism purchases, and mixed purchasing schedules cannot be inferred. Single-Tercet and base multi-copy calculations are phase-aware; **Effective costs uses per-copy discounts + currently entered station/rune deductions and does not re-simulate every shared component purchase.** The three-way scan checks all phases; it does not optimise a schedule. The owned-count field counts max-level Floating Prisms, not Lvl1 Prism purchases.
+- **Floating Prism cost scope:** choose the currently shown Prism phase yourself; purchases made outside Floating Prism construction, existing Prism inventory, unrelated Prism purchases, and mixed purchasing schedules cannot be inferred. Single-Tercet and base multi-copy calculations are phase-aware; **Effective costs uses per-copy discounts + currently entered station/rune deductions and does not re-simulate every shared component purchase.** The three-way scan checks all phases; it does not optimise a schedule. Floating Prism selection counts as **one max-level Floating Prism; unselected counts as none**; it does not infer Lvl1 Prism purchases.
 - **Security scope:** Content-Security-Policy here is a meta tag; `frame-ancestors`, `X-Content-Type-Options`, HSTS and `X-Frame-Options` need server response headers. CSP permits inline script/style because this remains one HTML file; it still blocks remote scripts, objects, frames, outbound connections and form submissions. Oversized/corrupt imports are rejected. Format-v8 readers cannot read format-v9 output.
 - This version was tested locally in Playwright Chromium; Firefox, Safari, iOS, Android hardware, fresh GitHub Pages deployment, and NecroMerger in-game verification remain unchecked in this session.
 
@@ -96,7 +96,7 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 - No usage numbers collected yet.
 
 ## Version history
-Latest: **v2.1.1** (2026-12-10). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
+Latest: **v2.1.2** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
 | Version | Date | What changed for the user |
 |---|---|---|
 | v1.0.0 | 2026-11-21 | First public site: installable, works offline |
@@ -107,6 +107,7 @@ Latest: **v2.1.1** (2026-12-10). Full detail in [CHANGELOG.md](CHANGELOG.md) and
 | v2.0.0 | 2026-11-27 | Legendary tile limit counter and current shards in the Spender |
 | v2.1.0 | 2026-12-09 | Security hardening; game v1.83 Singularity/Binary/Tercet, Floating Prism pricing, feat tiers; format-v8 links preserved |
 | v2.1.1 | 2026-12-10 | Group ordering and colour; completion title; Floating Prism / Tercet cost layouts; Floating Prism in-card controls; i-popup station view; Information heading |
+| v2.1.2 | 2026-12-11 | G1–G4 completion count; restored station grid; last-row Floating Prism width; three-cycle costs; Information G5 layout and arrows; alignment |
 
 Earlier versions are archived builds restored from local backups; the source at each tag is the repository snapshot at upload, not the original code for that version. The v0.x entries in the changelog describe builds that no longer exist as files.
 

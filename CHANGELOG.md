@@ -3,6 +3,25 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.2] - 2026-12-11
+
+Layout corrections on top of v2.1.1; no rune formula, security, save-format, or other game-data change is intended. **Format-v8 / format-v9** shared setups remain readable; **G1–G4 completion output** intentionally corrects which legendaries are counted.
+
+### Fixed
+
+- **UTF-8 repair.** Removed accidental Latin-1 mojibake; restored `»` / `·` in Planner and Spender experiment effects, selected/maxed states, progress lines, spending totals, invention copy, and Group-hack chips. Scanned shipped source for stray mojibake sequences.
+- **Group 5 layout matching.** Singularity / Binary have two stacked `.lc-c` costs, no `|`. Tercet + Floating Prism use `.lc-wide` + `.lc-multi` + `.cost-3x2`. Rune order for those two is **Ice, Moon | Poison, Death | Blood, Cosmic**. 
+- **Floating Prism Information sizing.** `.lc-fp` uses `.fp-station-icon`, matching Currently Stations Floating Prism **40 px**; `.fp-arrow` sizing is shared `.fp-arrow` sizing. 
+- **Own-all outline.** Completion card accent brightened (`#3b5dc9` → `#78a5ff`) while retaining Death-rune dark blue background `#0a2f5d`. 
+- **Own-all count.** “Own one of each legendary above” uses **`xx/12`**, counting Groups 1–4 only; Group 5 remains separate below. Completion bonus +100% follows Groups 1–4; Group 5 has its own +100%. `calcLeg` exposes `types` for G1–G4, `totalTypes` for all 15, `all/coreAll` for G1–G4 completion.
+- **Current Max Level Stations grid.** Restored **3 station cards per row**. First nine stations render in a normal 3×3 grid. Final row has **Meteor + 2D Printer + Floating Prism**. Meteor / 2D Printer remain equal width; **Floating Prism is wider**. No full-width one-per-row layout.
+- **No minimum-cost mode.** Removed `fpL2CostMinimum`, `fpCardCost`, `totalRuneValue`, `prismCardView`, and minimum display. Floating Prism card always shows **one actual phase breakdown**. `‹` / `›` cycle only phase **0 / 1 / 2**; in-card and i-popup controls share `shiftPrismCard`.
+- **Floating Prism space.** Reduced card padding / gaps; removed forced stretch / extra blank space; Floating Prism aligns to start but contents are centred; last-row grid sizing no longer makes it taller than needed.
+- **Information popup Group 5.** Both views use matching `.lc-row` + `.station-grid-last` layout. **Core rows:** three per row. **Legendaries:** G1–G3; G4 Cursed / Colossus / Infernal; G5 Singularity / Binary / Tercet. **Stations:** G1–G3; Meteor / 2D Printer / Floating Prism. Final row has three cards; first/meteor + 2D equal width; third Floating Prism / Tercet wider. Empty rows removed. `.lc` shell / name / icon / padding / gaps / centering match `.sk`.
+- **Information popup Floating Prism arrows.** `‹` / `›` around Floating Prism icon cycle all three actual Prism-cycle costs; cost updates inside the Floating Prism card.
+- **Information popup Tercet.** Tercet has `‹` / `›` buttons + click-to-cycle; arrows share `shiftPrismCard` / `S.tm.prismCycle` with Floating Prism. Cost uses **3 columns × 2 rows**. The accidental narrow single-column fallback is removed. 
+- **Service worker cache** bumped `time-travel-planner-v2.1.1` → `time-travel-planner-v2.1.2`.
+
 ## [v2.1.1] - 2026-12-10
 
 Layout and navigation refinements on top of v2.1.0; security hardening, v1.83 data, rune formulas, save format v9, storage key, and old-link compatibility are unchanged unless listed below.
