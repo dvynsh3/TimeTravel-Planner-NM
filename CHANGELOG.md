@@ -3,6 +3,30 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.4] - 2026-12-11
+
+**Seasoning Experiment II (post-100) per-level Food multipliers updated; costs, saved data, and compatibility are unchanged.**
+
+### Changed
+
+- **Seasoning Experiment II.** Updated generated per-level output from `x1→x5`, `x5→x10`, `x10→x15`, …, `x40→x50` to the corrected progression:
+
+| Level | Output | Level | Output |
+|---|---|---|---|
+| Lv1 | `x1 » x10` | Lv6 | `x50 » x60` |
+| Lv2 | `x10 » x20` | Lv7 | `x60 » x70` |
+| Lv3 | `x20 » x30` | Lv8 | `x70 » x80` |
+| Lv4 | `x30 » x40` | Lv9 | `x80 » x100` |
+| Lv5 | `x40 » x50` | | |
+
+- **Service worker cache** bumped `time-travel-planner-v2.1.3` → `time-travel-planner-v2.1.4`. No shard-cost, formula, rune, Group 5, security, storage-key, save-format, or shared-link schema change. Format-v8 reading / format-v9 output, `inventorPlanner.v1`, and existing selections remain compatible; saved setups selecting Seasoning Experiment II simply use the corrected effects.
+
+### Verification
+
+- Application + service-worker syntax, manifest JSON, source scans.
+- Browser checks in Chromium: `ALL.find(e=>e.id===101).effects` exactly matches Lv1–Lv9 requested `x1 » x10`, `x10 » x20`, `x20 » x30`, `x30 » x40`, `x40 » x50`, `x50 » x60`, `x60 » x70`, `x70 » x80`, `x80 » x100`; **Seasoning Experiment** (`id:1`) and other experiment effects/costs unchanged; format-v9 share-link round trip; no console errors.
+- **Not verified:** Firefox / Safari / iOS / Android hardware, actual NecroMerger purchase checks, fresh GitHub Pages; v2.1.3 checks are not claimed as retested in v2.1.4 except checks listed here.
+
 ## [v2.1.3] - 2026-12-11
 
 **Effective costs no longer changes Group 5 legendaries or Meteor / 2D Printer / Floating Prism; base/effective outputs match.**

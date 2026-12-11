@@ -91,13 +91,14 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 - Works offline after the first load. It is served by GitHub Pages.
 
 ## Evidence
+- v2.1.4 Chromium checks on 2026-12-11: **Seasoning Experiment II** `id:101` generated effects exactly `x1 » x10`, `x10 » x20`, `x20 » x30`, `x30 » x40`, `x40 » x50`, `x50 » x60`, `x60 » x70`, `x70 » x80`, `x80 » x100`; rendered Lv1–Lv9 output checked; comparison against v2.1.3 found only `id:101` changed; **Seasoning Experiment** `id:1`, other experiment costs/effects, Group 5, Floating Prism, security, saved-data, and rendering code unchanged; format-v8 + format-v9 share-link checks; no console errors; application + service-worker syntax; manifest JSON; source scans. No Firefox / Safari / iOS / Android hardware retest or in-game verification in this session.
 - 69 of 69 comparable random setups matched UncleMumble's spreadsheet Time Shard total exactly, and 48 of 48 matched its base rune totals, measured by an automated browser test against a LibreOffice recalculation of the sheet, on 2026-11-25, n=74 setups (5 level-40 setups excluded because of the sheet's lookup error). The test allowed for the Soul Stalker inconsistency in the spreadsheet. I also checked the shard amounts in the app against my own max level 50 and max level 60 runs. Those earlier checks predate v1.83 content in this v2.1.0 build.
 - v2.1.0 Playwright Chromium checks on 2026-12-09: rendering, v1.83 feat caps, Group 5 math, prism-cycle rune helpers, station icons/costs, old format-v8 + current format-v9 share-link compatibility, PNG export/re-import, malformed/oversize rejection, prototype-pollution + payload rejection, CSP, no external requests, offline reload, cache bump. Nothing was tested in-game.
 - v2.1.3 Chromium checks on 2026-12-11: extracted application + service-worker syntax, manifest JSON, source/security scans; Base↔Effective per-card equality for G4 `cursed` / `colossus` / `infernal`, G5 `singularity` / `binary` / `tercet`, and `meteor` / `2dprinter` / `floatingprism`; per-id `runesNeeded` equality with no entered stock; `stnEff` equality; all three Floating Prism phases; six `.rv`, three `.cost-col`, two `.cost-divider`; required `Ice, Moon | Poison, Death | Blood, Cosmic` order; no console errors. No Firefox / Safari / iOS / Android hardware retest or in-game verification in this session.
 - No usage numbers collected yet.
 
 ## Version history
-Latest: **v2.1.3** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
+Latest: **v2.1.4** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
 | Version | Date | What changed for the user |
 |---|---|---|
 | v1.0.0 | 2026-11-21 | First public site: installable, works offline |
@@ -110,6 +111,7 @@ Latest: **v2.1.3** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and
 | v2.1.1 | 2026-12-10 | Group ordering and colour; completion title; Floating Prism / Tercet cost layouts; Floating Prism in-card controls; i-popup station view; Information heading |
 | v2.1.2 | 2026-12-11 | G1–G4 completion count; restored station grid; last-row Floating Prism width; three-cycle costs; Information G5 layout and arrows; alignment |
 | v2.1.3 | 2026-12-11 | Effective costs no longer discounts Group 5 construction; Meteor / 2D Printer / Floating Prism match base costs |
+| v2.1.4 | 2026-12-11 | Seasoning Experiment II post-100 per-level Food multipliers corrected through Lv9 `x80 » x100` |
 
 Earlier versions are archived builds restored from local backups; the source at each tag is the repository snapshot at upload, not the original code for that version. The v0.x entries in the changelog describe builds that no longer exist as files.
 
