@@ -228,7 +228,7 @@ h2.sec{font-size:17px;margin:16px 0 4px}
 .ct.r{border-color:var(--gold)}
 .ct img,.ct svg{width:82%;height:82%}
 .cap-ign{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;font-size:18px}
-.lg-total{font-size:38px;font-weight:700;color:var(--gold);line-height:1}
+.lg-total{font-size:38px;font-weight:700;color:var(--gold);line-height:1;white-space:nowrap}
 .grp{border:2px solid var(--gc);border-radius:8px;background:#1d0f2e;margin-top:12px;overflow:hidden}
 .grp-h{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--gcbg)}
 .grp-t{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#fff}
@@ -1393,7 +1393,7 @@ function exLegGroup(g,items,o,tr){
 function exLegCardHTML(o){
   const r=calcTM(),lg=r.lg,t=S.tm,tr=o.tare?(t.tare||{}):{},c=capInfo(),tot=LEG.filter(l=>l.grp!==LAST_GROUP).length;
   const cap=t.ignoreCap?`(${c.xx})`:`(${c.xx}/${c.yy})`,capCls=(!t.ignoreCap&&c.xx===c.yy?' full':'')+(!t.ignoreCap&&c.xx>c.yy?' over':'');
-  let h=`<div class="lg-head"><div><h2 class="lg-h"><span class="lgh">Legendaries <span class="lg-cap${capCls}">${cap}</span></span></h2><div class="note">100% base + ${fmtPct(lg.pct-100)}% bonus</div></div><div class="lg-total">${fmtPct(lg.pct)}%</div></div>`;
+  let h=`<div class="lg-head"><div><h2 class="lg-h"><span class="lgh">Legendaries <span class="lg-cap${capCls}">${cap}</span></span></h2><div class="note">100% base + ${fmtPct(lg.pct-100)}% bonus</div></div><div class="lg-total">lvl ${t.lvl} | ${fmtPct(lg.pct)}%</div></div>`;
   const rn=runesNeeded(o.eff,tr);
   h+=`<div class="runes"><div class="runes-h"><span>Runes needed</span><span class="rshard"><img class="px" src="${IMG.sf23}" alt="">${full(r.total)}</span></div>`
     +`<p class="note ex-rnmode">${o.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</p>`
