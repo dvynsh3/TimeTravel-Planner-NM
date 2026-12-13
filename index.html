@@ -243,15 +243,38 @@ h2.sec{font-size:17px;margin:16px 0 4px}
 .tile.own{border-color:var(--gc);background:#12051e}
 .tile img{width:64px;height:64px;image-rendering:pixelated;filter:brightness(0) opacity(.45)}
 .tile.own img{filter:none}
-.tn{font-size:16px;font-weight:700;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center}
+.tn{font-size:16px;font-weight:700;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;color:var(--gold)}
 .tb{font-size:14px;color:var(--muted);white-space:nowrap}
 .ctr{display:flex;align-items:center;gap:2px}
 .cb{width:28px;height:30px;padding:0;background:var(--panel);border:2px solid var(--edge-d);border-radius:5px;display:flex;align-items:center;justify-content:center}
 .cb:active{background:var(--green-d);border-color:var(--green)}
 .cb svg{width:14px;height:14px}
-.cn{width:30px;height:30px;min-width:0;padding:0;text-align:center;background:#12051e;border:2px solid var(--edge-d);color:#fff;border-radius:5px;font-family:inherit;font-size:19px;font-weight:700}
-.cn:focus{outline:none;border-color:var(--pink)}
-.tc{font-size:17px;font-weight:700;color:var(--gold);height:1.2em}
+.cnw{display:flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:0 2px;background:#12051e;border:2px solid var(--edge-d);border-radius:5px;color:#fff}
+.cnw:focus-within{border-color:var(--pink)}
+.cn{width:1ch;min-width:1ch;padding:0;margin:0;background:none;border:0;color:#fff;text-align:right;font-family:inherit;font-size:19px;font-weight:700}
+.cn:focus{outline:none}
+.cy{color:var(--muted);font-size:19px;font-weight:700;white-space:nowrap}
+.tc{font-size:13px;font-weight:600;color:#a89cbc;height:1.2em}
+/* "Own one of each legendary above" progress */
+.cp-l{flex:1;min-width:0}
+.pg{height:10px;margin:7px 0 5px;border-radius:5px;background:#071f3f;border:1px solid #78a5ff55;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--death-blue-light)}
+/* legendaries PNG export card */
+.rshard{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:700;color:#fff}
+.rshard img{width:26px;height:26px;image-rendering:pixelated}
+.ex-rnmode{white-space:pre;overflow:hidden;margin:0 0 8px;font-size:14px;line-height:1.3}
+.tile.ex{flex-direction:row;align-items:center;gap:8px;padding:8px;text-align:left}
+.tile.ex>img{width:64px;height:64px;flex:none}
+.tile.ex .tx{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tile.ex .nm2{font-size:16px;font-weight:700;line-height:1.05;color:var(--gold);overflow:hidden}
+.tile.ex .tr3{font-size:16px;font-weight:700;line-height:1.1;color:#fff;white-space:nowrap}
+.tile.ex .tr3 .sl{color:var(--muted)}
+.tile.ex .tr3 .sep{color:var(--gold);margin:0 7px}
+.lgh .lg-cap{border-bottom:2px dotted var(--edge);font-size:.8em;color:var(--muted)}
+.lgh .lg-cap.full{color:var(--gold)}
+.lgh .lg-cap.over{color:var(--red)}
+/* off-screen source for the legendaries PNG export */
+#ex-leg-host{position:fixed;left:-20000px;top:0;width:640px}
 .comp{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--death-blue-light);border-radius:8px;padding:10px;margin-top:12px;background:var(--death-blue);margin-bottom:12px}
 .comp.on{border-color:var(--death-blue-light);box-shadow:0 0 12px #3b5dc988}
 .comp-t{font-size:18px;font-weight:700}
@@ -364,6 +387,8 @@ body.lock{overflow:hidden}
 .ex-line .btn.sq svg{width:24px;height:22px}
 .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .ex-grid .mini{font-size:17px;padding:11px 6px;white-space:normal;line-height:1.15;text-align:center}
+.ex-mode{margin-top:16px}
+.ex-mode .mini{width:100%;font-size:18px;padding:11px 6px}
 .credits .btn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:10px 4px;font-size:17px}
 @media (max-width:360px){.credits .btn{font-size:14px;padding:10px 2px}}
 .ex-hint{margin:8px 0 0;font-size:14px}
@@ -726,7 +751,7 @@ const parseAmt=s=>{s=String(s).trim().toLowerCase().replace(/[, _]/g,'');const m
 
 /* ---------- state ---------- */
 const KEY='inventorPlanner.v1';
-let S={mode:'plan',plan:{},spend:{},hist:[],shards:0,cur:0,incCur:true,prior:0,live:true,ex:{names:true,desc:true,planner:false,spoil:false}};
+let S={mode:'plan',plan:{},spend:{},hist:[],shards:0,cur:0,incCur:true,prior:0,live:true,ex:{names:true,desc:true,planner:false,spoil:false,mode:'exp',tare:false,eff:false}};
 let storedStateRaw=null, storedStateBad=false, storageWarned=false;
 try{
   const raw=localStorage.getItem(KEY);
@@ -1039,23 +1064,23 @@ const STATION={lich:{ice:20},gorgon:{poison:20},harpy:{blood:20},reaper:{ice:50,
    Each legendary made spawns a free station, usable by the NEXT one of its kind, so with Effective costs on the
    first one made costs the full amount and every later one costs base minus the free station.
    Going below the tare gives runes back: the discounted ones first, the full-cost first one last. */
-function netRune(id,rt,n,t){n=+n||0;t=+t||0;
+function netRune(id,rt,n,t,eff){n=+n||0;t=+t||0;
   if(id==='tercet'){ // Prism's purchase cost cycles; recompute per Tercet instead of reusing a fixed per-copy price. No Group 5 station discount.
     if(n>t)return tercetGrossCost(n-t,prismCycle())[rt]||0;
     if(n<t){const j=t-n;return -(tercetGrossCost(j,prismCycle()-j*8)[rt]||0)}
     return 0}
-  const c=runeCostOf(id)[rt]||0;if(!c)return 0;const f=S.tm.eff?(stationCredit(id)[rt]||0):0;
+  const c=runeCostOf(id)[rt]||0;if(!c)return 0;const f=(eff===undefined?S.tm.eff:!!eff)?(stationCredit(id)[rt]||0):0;
   if(n>t){const k=n-t;return k*c-(k-1)*f}
   if(n<t){const j=t-n;return -(j*(c-f)+(j===t?f:0))}
   return 0}
-function runesNeeded(){const ow=S.tm.eff?ownedRunes():null,tr=S.tm.tare||{},o={};
-  RUNES.forEach(([k])=>{let s=0;LEG.forEach(l=>{s+=netRune(l.id,k,S.tm.leg[l.id]|0,tr[l.id]|0)});o[k]=s-(ow?ow[k]:0)});return o}
+function runesNeeded(eff,tare){eff=eff===undefined?!!S.tm.eff:!!eff;const ow=eff?ownedRunes():null,tr=tare||S.tm.tare||{},o={};
+  RUNES.forEach(([k])=>{let s=0;LEG.forEach(l=>{s+=netRune(l.id,k,S.tm.leg[l.id]|0,tr[l.id]|0,eff)});o[k]=s-(ow?ow[k]:0)});return o}
 const fmtRune=n=>{const s=full(n);return s.length>6?(n<0?'-':'')+short(Math.abs(n)):s};
 const tareActive=()=>!!S.tm.tared;
 
 /* legendaries card (built once, then updated in place so typing never loses focus) */
 function tile(l){return `<div class="tile" id="lg-t-${l.id}"><img class="px" src="${IMG['leg_'+l.id]}" alt=""><div class="tn">${l.name}</div><div class="tb">${l.max===1?`+${l.first}%`:`+${l.first}% / +${l.extra}%`}</div>
- <div class="ctr"><button class="cb" data-leg="${l.id}" data-d="-1" aria-label="Remove one ${l.name}">${MINUS}</button><input class="cn" id="lg-n-${l.id}" data-leg="${l.id}" inputmode="numeric" autocomplete="off" value="0" aria-label="${l.name} count"><button class="cb" id="lg-p-${l.id}" data-leg="${l.id}" data-d="1" aria-label="Add one ${l.name}">${PLUS}</button></div>
+ <div class="ctr"><button class="cb" data-leg="${l.id}" data-d="-1" aria-label="Remove one ${l.name}">${MINUS}</button><div class="cnw"><input class="cn" id="lg-n-${l.id}" data-leg="${l.id}" inputmode="numeric" autocomplete="off" value="0" aria-label="${l.name} count"><span class="cy" id="lg-y-${l.id}"></span></div><button class="cb" id="lg-p-${l.id}" data-leg="${l.id}" data-d="1" aria-label="Add one ${l.name}">${PLUS}</button></div>
  <div class="tc" id="lg-c-${l.id}">-</div></div>`}
 function buildLeg(){
   let h=`<div class="lg-head"><div><h2 class="lg-h"><button class="lgh" id="lg-cap-btn" aria-label="Legendary tile limits">Legendaries <span id="lg-cap"></span></button></h2><div class="note" id="lg-sum"></div></div><div class="lg-total" id="lg-total">100%</div></div>
@@ -1066,7 +1091,7 @@ function buildLeg(){
   const renderGroup=g=>`<div class="grp" id="lg-g-${g}" style="--gc:${GROUP_COL[g][0]};--gcbg:${GROUP_COL[g][1]}"><div class="grp-h"><div class="grp-t">Group ${g}<span class="dots">${[0,1,2].map(i=>`<i class="dot" id="lg-d-${g}-${i}"></i>`).join('')}</span></div><span class="pill" id="lg-s-${g}"></span></div>
     <div class="tiles">${LEG.filter(l=>l.grp===g).map(tile).join('')}</div></div>`;
   GROUP_IDS.filter(g=>g!==LAST_GROUP).forEach(g=>{h+=renderGroup(g)});
-  h+=`<div class="comp" id="lg-comp"><div><div class="comp-t">Own one of each legendary above</div><div class="note" id="lg-comp-n"></div></div><span class="pill" id="lg-comp-p"></span></div>
+  h+=`<div class="comp" id="lg-comp"><div class="cp-l"><div class="comp-t">Own one of each legendary above</div><div class="pg"><i id="lg-comp-b" style="width:0"></i></div><div class="note" id="lg-comp-n"></div></div><span class="pill" id="lg-comp-p"></span></div>
   ${renderGroup(LAST_GROUP)}
   <div class="actions"><button class="btn" id="lv100-btn">Level 100+ Options</button><button class="btn danger" id="lg-reset">Reset legendaries</button></div>`;
   $('tm-leg').innerHTML=h;
@@ -1088,21 +1113,25 @@ function updateTM(){
     rq=`<div class="rq-t">${txt}</div>`+(req?`<div class="rq-n">${shardImg()}<span class="${r.total>=req?'ok':''}">${short(r.total)}/${short(req)}</span></div>`:'')}
   $('tm-req').innerHTML=rq;
   // legendaries card
-  lg.items.forEach(i=>{const id=i.l.id,inp=$('lg-n-'+id);if(document.activeElement!==inp)inp.value=i.n;
+  const ta=tareActive(),tr=t.tare||{},totCore=LEG.filter(l=>l.grp!==LAST_GROUP).length;
+  lg.items.forEach(i=>{const id=i.l.id,inp=$('lg-n-'+id),pend=i.n-(ta?(tr[id]|0):0);
+    if(document.activeElement!==inp){inp.value=pend;inp.style.width=Math.max(1,String(pend).length)+'ch'}
+    $('lg-y-'+id).textContent=ta?'/'+i.n:'';
     {const pb=$('lg-p-'+id);if(pb)pb.disabled=i.n>=(i.l.max||999)||(!t.ignoreCap&&capInfo().xx>=capInfo().yy)}
-    $('lg-c-'+id).textContent=i.n?'+'+fmtPct(i.v)+'%':'-';$('lg-t-'+id).classList.toggle('own',i.n>0)});
+    $('lg-c-'+id).textContent=i.n?'(+'+fmtPct(i.v)+'%)':'-';$('lg-t-'+id).classList.toggle('own',i.n>0)});
   lg.groups.forEach(g=>{$('lg-g-'+g.g).classList.toggle('on',g.done);
     for(let i=0;i<3;i++)$(`lg-d-${g.g}-${i}`).classList.toggle('on',i<g.owned);
     $('lg-s-'+g.g).innerHTML=g.done?`${t.hack>0?`<b class="gn">${g.claims}/${g.cap}</b>`:CHECK}<span>Set +${g.bonus}%</span>`:`<span>All 3: +${GROUP_SET[g.g]}%</span>`});
   const rn=runesNeeded();RUNES.forEach(([k])=>{const el=$('rn-v-'+k);el.textContent=fmtRune(rn[k]);el.classList.toggle('neg',rn[k]<0)});
-  const ta=tareActive();$('rn-tare').classList.toggle('on',ta);$('rn-tare').setAttribute('aria-pressed',ta?'true':'false');
+  $('rn-tare').classList.toggle('on',ta);$('rn-tare').setAttribute('aria-pressed',ta?'true':'false');
   $('rn-eff').textContent=t.eff?'Effective costs':'Base costs';$('rn-eff').setAttribute('aria-pressed',t.eff?'true':'false');
-  $('rn-mode').textContent=(ta?'Tare: sets counts to zero\n':'')+(t.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.');fitMode();
+  $('rn-mode').textContent=(ta?'Tare: sets counts to zero (Pending/Planned)\n':'')+(t.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.');fitMode();
   $('rn-note').textContent='Click the runes to add current amounts';
   {const c=capInfo(),el=$('lg-cap');el.textContent=t.ignoreCap?`(${c.xx})`:`(${c.xx}/${c.yy})`;el.classList.toggle('full',!t.ignoreCap&&c.xx===c.yy);el.classList.toggle('over',!t.ignoreCap&&c.xx>c.yy)}
   $('lg-total').textContent=fmtPct(lg.pct)+'%';
   $('lg-sum').textContent=`100% base + ${fmtPct(lg.pct-100)}% bonus`;
-  $('lg-comp').classList.toggle('on',lg.all);$('lg-comp-n').textContent=`${lg.types}/${LEG.filter(l=>l.grp!==LAST_GROUP).length} owned`;
+  $('lg-comp').classList.toggle('on',lg.all);$('lg-comp-n').textContent=`${lg.types}/${totCore} owned`;
+  $('lg-comp-b').style.width=(lg.types/totCore*100).toFixed(2)+'%';
   $('lg-comp-p').innerHTML=(lg.all?CHECK:'')+`<span>+${COMPLETION}%</span>`;
   // bottom bar
   {const sh=full(r.total);$('bbt-shards').textContent=sh.length>11?short(r.total):sh;$('bbt-leg').textContent=fmtPct(lg.pct)+'%'}
@@ -1120,9 +1149,14 @@ oi.addEventListener('focus',()=>setTimeout(()=>oi.select(),0));
 oi.addEventListener('blur',()=>{if(oi.value.trim()==='')S.tm.other=100;oi.value=fmtPct(S.tm.other);fitOther();updateTM();save()});
 oi.addEventListener('keydown',e=>{if(e.key==='Enter')oi.blur()});
 document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('cn')){const clean=el.value.replace(/\D/g,'');if(clean!==el.value)el.value=clean;
-  {const id=el.dataset.leg,prev=S.tm.leg[id]|0;let v=Math.min(LEGMAX[id]||999,parseInt(clean,10)||0);if(v>prev&&!S.tm.ignoreCap){const c=capInfo();v=Math.min(v,Math.max(prev,c.yy-(c.xx-prev)))}if(clean!==''&&String(v)!==clean)el.value=String(v);S.tm.leg[el.dataset.leg]=v}updateTM();save()}});
+  {const id=el.dataset.leg,prev=S.tm.leg[id]|0,base=tareActive()?((S.tm.tare||{})[id]|0):0;
+   let v=Math.min(LEGMAX[id]||999,base+(parseInt(clean,10)||0));
+   if(v>prev&&!S.tm.ignoreCap){const c=capInfo();v=Math.min(v,Math.max(prev,c.yy-(c.xx-prev)))}
+   v=Math.max(0,v);const pend=String(v-base);
+   if(clean!==''&&pend!==clean)el.value=pend;
+   el.style.width=Math.max(1,el.value.length)+'ch';S.tm.leg[id]=v}updateTM();save()}});
 document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('cn')){const el=e.target;setTimeout(()=>el.select(),0)}});
-document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('cn'))e.target.value=S.tm.leg[e.target.dataset.leg]|0});
+document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('cn')){const id=e.target.dataset.leg;e.target.value=(S.tm.leg[id]|0)-(tareActive()?((S.tm.tare||{})[id]|0):0)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetFn)closeSheet();if(e.key==='Enter'&&e.target.id==='ex-load')$('ex-load-btn').click()});
 $('sheet-bg').onclick=closeSheet;$('sheet-x').onclick=closeSheet;
 document.addEventListener('change',e=>{if(e.target.id==='bd-inc'){S.incCur=e.target.checked;updateTM();save();if(sheetFn)$('sheet-body').innerHTML=sheetFn();renderSpend()}});
@@ -1142,14 +1176,17 @@ document.addEventListener('click',ev=>{
   if(t.id==='inv-reset'){S.tm.inv={};S.tm.stn={};S.tm.prismOwned=0;S.tm.prismCycle=0;$('sheet-body').innerHTML=sheetFn();updInv();updateTM();save();return}
   if(t.id==='pop-view'){popView=popView==='leg'?'stn':'leg';$('sheet-body').innerHTML=sheetFn();fitNames();return}
   if(t.id==='pop-eff'){S.tm.eff=!S.tm.eff;updateTM();save();$('sheet-body').innerHTML=sheetFn();fitNames();return}
-  if(t.id==='export-btn'){S.ex.spoil=spoilersOpen;openSheet('Export',exportSheet);return}
+  if(t.id==='export-btn'){S.ex.spoil=spoilersOpen;S.ex.mode='exp';S.ex.tare=!!S.tm.tared;S.ex.eff=!!S.tm.eff;openSheet('Export',exportSheet);return}
   if(t.id==='ex-load-btn'){const f=$('ex-load'),go=()=>{const r=loadAny(f.value);if(r){closeSheet();toast(r==='helper'?'Planner updated':'Loaded')}else toast('Invalid string')};
     if(f.value.trim()){go();return}
     navigator.clipboard.readText().then(x=>{f.value=x.trim();updLoad();go()}).catch(()=>{toast('Paste blocked: long-press the box');f.focus()});return}
   if(t.id==='ex-copy'){copyText($('ex-cur').value).then(ok=>toast(ok?'Copied':'Copy failed'));return}
   if(['ex-names','ex-desc','ex-src','ex-spoil'].includes(t.id)){const k={'ex-names':'names','ex-desc':'desc','ex-src':'planner','ex-spoil':'spoil'}[t.id];S.ex[k]=!S.ex[k];t.classList.toggle('on',S.ex[k]);t.setAttribute('aria-pressed',S.ex[k]);if(k==='planner')t.textContent=S.ex.planner?'Using Planner':'Using Spender';save();return}
+  if(t.id==='ex-mode'){S.ex.mode=S.ex.mode==='leg'?'exp':'leg';$('sheet-body').innerHTML=exportSheet();return}
+  if(t.id==='ex-tare'){S.ex.tare=!S.ex.tare;t.classList.toggle('on',S.ex.tare);t.setAttribute('aria-pressed',S.ex.tare);return}
+  if(t.id==='ex-eff'){S.ex.eff=!S.ex.eff;t.classList.toggle('on',S.ex.eff);t.setAttribute('aria-pressed',S.ex.eff);return}
   if(t.id==='ex-img'){$('ex-file').click();return}
-  if(t.id==='ex-png'){t.disabled=true;exportPNG(S.ex).then(()=>toast('PNG saved')).catch(e=>{console.error(e);toast('Export failed')}).finally(()=>{t.disabled=false});return}
+  if(t.id==='ex-png'){t.disabled=true;const fn=S.ex.mode==='leg'?exportLegendPNG:exportPNG;fn(S.ex).then(()=>toast('PNG saved')).catch(e=>{console.error(e);toast('Export failed')}).finally(()=>{t.disabled=false});return}
   if(t.id==='add-reset'){if(S.live)return;S.live=true;syncLive();renderSpend();updateTM();save();return}
   if(t.id==='tm-b-lvl'){openSheet('Devourer Max Level',levelSheet);return}
   if(t.id==='tm-b-feats'){openSheet('Feat Tier',featsSheet);return}
@@ -1214,7 +1251,7 @@ function encodeState(){
 ﻿function loadState(str){
   try{
     if(typeof str!=='string'&&typeof str!=='number')return false;let raw=String(str);if(raw.length>4096)return false;
-    let s=raw.trim().replace(/\s+/g,'');const hh=s.lastIndexOf('#');if(hh>=0)s=s.slice(hh+1);const k=s.indexOf('NM-TimeTravel-');if(k>=0)s=s.slice(k+14);s=s.replace(/\.png$/i,'').replace(/\(\d+\)$/,'');
+    let s=raw.trim().replace(/\s+/g,'');const hh=s.lastIndexOf('#');if(hh>=0)s=s.slice(hh+1);const pre=s.match(/NM-(?:TimeTravel|TTP-(?:LEG|EXP))-/i);if(pre)s=s.slice(pre.index+pre[0].length);s=s.replace(/\.png$/i,'').replace(/\(\d+\)$/,'');
     if(!/^[A-Za-z0-9_-]{3,300}$/.test(s))return false;
     const r=new BR(s),version=Number(r.r(4));if(version!==8&&version!==9)return false;
     const hp=r.r(1)===1n,hs=r.r(1)===1n;
@@ -1248,10 +1285,15 @@ function updLoadOld(){const f=$('ex-load'),b=$('ex-load-btn');if(f&&b)b.textCont
 function updLoad(){}
 const IMGICON=pxsvg(['WWWWWWWWWWWWW','W...........W','W..WW.......W','W..WW.......W','W.....W.....W','W....WWW..W.W','W...WWWWW.WWW','W..WWWWWWWWWW','W.WWWWWWWWWWW','WWWWWWWWWWWWW'],{W:'#fff'});
 function exportSheet(){const x=S.ex,tg=(id,on,label)=>`<button class="mini ${on?'on':''}" id="${id}" aria-pressed="${on}">${label}</button>`;
-return `<div class="ex-l">Load</div><div class="ex-line"><input id="ex-load" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Load string"><button class="btn sq" id="ex-img" aria-label="Load from image">${IMGICON}</button><button class="btn" id="ex-load-btn">Load</button></div><input type="file" id="ex-file" accept="image/png,.png" hidden>
+ const leg=x.mode==='leg';
+ const toggles=leg
+  ?`${tg('ex-tare',x.tare,'Tare costs')}${tg('ex-eff',x.eff,'Effective costs')}`
+  :`${tg('ex-names',x.names,'Show names')}${tg('ex-desc',x.desc,'Show description')}${tg('ex-src',x.planner,x.planner?'Using Planner':'Using Spender')}${tg('ex-spoil',x.spoil,'Show Lvl 100+')}`;
+ return `<div class="ex-l">Load</div><div class="ex-line"><input id="ex-load" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Load string"><button class="btn sq" id="ex-img" aria-label="Load from image">${IMGICON}</button><button class="btn" id="ex-load-btn">Load</button></div><input type="file" id="ex-file" accept="image/png,.png" hidden>
 <p class="note ex-hint">Can also input the link from <a href="https://drallieiv.github.io/NecroMerger-Inventor/" target="_blank" rel="noopener noreferrer">Drallieiv Helper</a>.</p>
 <div class="ex-l">Current</div><div class="ex-line"><input id="ex-cur" type="text" readonly value="${shareLink(encodeState())}" aria-label="Current link"><button class="btn" id="ex-copy">Copy</button></div>
-<div class="ex-grid">${tg('ex-names',x.names,'Show names')}${tg('ex-desc',x.desc,'Show description')}${tg('ex-src',x.planner,x.planner?'Using Planner':'Using Spender')}${tg('ex-spoil',x.spoil,'Show Lvl 100+')}</div>
+<div class="ex-l">Export</div><div class="ex-mode"><button class="mini" id="ex-mode" aria-pressed="${leg}">${leg?'Legendaries':'Experiments'}</button></div>
+<div class="ex-grid">${toggles}</div>
 <div class="ex-act"><button class="btn" id="ex-png">Export to PNG</button></div>`}
 
 /* ======== PNG DASHBOARD ======== */
@@ -1275,7 +1317,7 @@ async function exportPNG(o){const incl=o.spoil;
   const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
   const exps=incl?[...BASE,...SPOIL]:BASE,imgs={};
   await Promise.all([...exps.map(async e=>{imgs[e.img]=await loadImg(IMG[e.img])}),loadImg(IMG.sf23).then(i=>imgs.shard=i),loadImg(document.querySelector('header img').src).then(i=>imgs.hg=i)]);
-  const state=encodeState();let fname='NM-TimeTravel-'+state+'.png';if(fname.length>200)fname='NM-TimeTravel.png';
+  const state=encodeState();let fname='NM-TTP-EXP-'+state+'.png';if(fname.length>200)fname='NM-TTP-EXP.png';
   const r=calcTM(),t=S.tm,W=1500,M=40,IW=W-2*M,gap=20,cardW=(IW-3*gap)/4,cardH=177+(o.names?78:0)+(o.desc?96:0)+10;
   const F=(w,s)=>`${w} ${s}px PxNum, Px, system-ui, sans-serif`;
   const calcTop=210,calcH=330;
@@ -1332,6 +1374,87 @@ async function exportPNG(o){const incl=o.spoil;
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 
+/* ======== LEGENDARIES PNG: the app's own card, rasterised into the sheet ======== */
+const EXW=1500,EXM=40,EXCARD=640,EXTOP=196,EXBOT=20,EXIW=EXW-2*EXM,EXSCALE=EXIW/EXCARD;
+
+function exLegTile(i,o,tr){const l=i.l,n=i.n,tv=o.tare?(tr[l.id]|0):0;
+  const amt=o.tare?`<span>${n-tv}</span><span class="sl">/${n}</span>`:`<span>${n}</span>`;
+  return `<div class="tile ex${n>0?' own':''}"><img class="px" src="${IMG['leg_'+l.id]}" alt="">`
+    +`<div class="tx"><div class="nm2">${l.name}</div><div class="tr3">${amt}<span class="sep">|</span><span>(+${fmtPct(i.v)}%)</span></div></div></div>`}
+
+function exLegGroup(g,items,o,tr){
+  const dots=[0,1,2].map(i=>`<i class="dot${i<g.owned?' on':''}"></i>`).join('');
+  const pill=g.done?`${g.cap>1?`<b class="gn">${g.claims}/${g.cap}</b>`:CHECK}<span>Set +${g.bonus}%</span>`:`<span>All 3: +${GROUP_SET[g.g]}%</span>`;
+  const mine=items.filter(i=>i.l.grp===g.g);
+  return `<div class="grp${g.done?' on':''}" style="--gc:${GROUP_COL[g.g][0]};--gcbg:${GROUP_COL[g.g][1]}">`
+    +`<div class="grp-h"><div class="grp-t">Group ${g.g}<span class="dots">${dots}</span></div><span class="pill">${pill}</span></div>`
+    +`<div class="tiles">${mine.map(i=>exLegTile(i,o,tr)).join('')}</div></div>`}
+
+function exLegCardHTML(o){
+  const r=calcTM(),lg=r.lg,t=S.tm,tr=o.tare?(t.tare||{}):{},c=capInfo(),tot=LEG.filter(l=>l.grp!==LAST_GROUP).length;
+  const cap=t.ignoreCap?`(${c.xx})`:`(${c.xx}/${c.yy})`,capCls=(!t.ignoreCap&&c.xx===c.yy?' full':'')+(!t.ignoreCap&&c.xx>c.yy?' over':'');
+  let h=`<div class="lg-head"><div><h2 class="lg-h"><span class="lgh">Legendaries <span class="lg-cap${capCls}">${cap}</span></span></h2><div class="note">100% base + ${fmtPct(lg.pct-100)}% bonus</div></div><div class="lg-total">${fmtPct(lg.pct)}%</div></div>`;
+  const rn=runesNeeded(o.eff,tr);
+  h+=`<div class="runes"><div class="runes-h"><span>Runes needed</span><span class="rshard"><img class="px" src="${IMG.sf23}" alt="">${full(r.total)}</span></div>`
+    +`<p class="note ex-rnmode">${o.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</p>`
+    +`<div class="rgrid">${RUNES.map(([k])=>`<div class="rc"><img class="px" src="${IMG['rune_'+k]}" alt=""><b class="${rn[k]<0?'neg':''}">${fmtRune(rn[k])}</b></div>`).join('')}</div></div>`;
+  lg.groups.filter(g=>g.g!==LAST_GROUP).forEach(g=>{h+=exLegGroup(g,lg.items,o,tr)});
+  h+=`<div class="comp${lg.all?' on':''}"><div class="cp-l"><div class="comp-t">Own one of each legendary above</div><div class="pg"><i style="width:${(lg.types/tot*100).toFixed(2)}%"></i></div><div class="note">${lg.types}/${tot} owned</div></div><span class="pill">${lg.all?CHECK:''}<span>+${COMPLETION}%</span></span></div>`;
+  h+=exLegGroup(lg.groups.find(g=>g.g===LAST_GROUP),lg.items,o,tr);
+  return h}
+
+function exLegSVG(el,extra){
+  const cardH=el.offsetHeight;
+  const css=[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join('\n')}catch(e){return ''}}).join('\n');
+  const cs=getComputedStyle(document.documentElement);
+  const vars=[...cs].filter(p=>p.startsWith('--')).map(p=>p+':'+cs.getPropertyValue(p).trim()).join(';');
+  const X='http://www.w3.org/1999/xhtml';
+  const doc=document.implementation.createDocument(X,'div',null);
+  const wrap=doc.documentElement;
+  wrap.setAttribute('style',vars+`;font-family:PxNum,Px,system-ui,sans-serif;font-size:18px;line-height:1.3;letter-spacing:.2px;color:#f1e9fa;width:${EXCARD}px;transform:scale(${EXSCALE});transform-origin:top left`);
+  const st=doc.createElementNS(X,'style');st.textContent=css;wrap.appendChild(st);
+  const cl=doc.importNode(el,true);cl.setAttribute('style','margin:0');wrap.appendChild(cl);
+  const inner=new XMLSerializer().serializeToString(wrap);
+  const hpx=Math.ceil((cardH+extra)*EXSCALE);
+  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${EXIW}" height="${hpx}"><foreignObject width="100%" height="100%">${inner}</foreignObject></svg>`,hpx}}
+
+async function exportLegendPNG(o){
+  await Promise.all(['700 30px Px','700 30px PxNum'].map(f=>document.fonts.load(f))).catch(()=>{});
+  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
+  const host=$('ex-leg-card');
+  host.innerHTML=exLegCardHTML(o);
+  const {svg,hpx}=exLegSVG(host,220);
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+
+  const state=encodeState();let fname='NM-TTP-LEG-'+state+'.png';if(fname.length>200)fname='NM-TTP-LEG.png';
+  const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+  const hg=await loadImg(document.querySelector('header img').src);
+  const rawH=EXTOP+hpx+EXBOT,t=document.createElement('canvas');t.width=EXW;t.height=rawH;
+  const g=t.getContext('2d');
+  const F=(w,s)=>`${w} ${s}px PxNum, Px, system-ui, sans-serif`;
+  const txt=(s,x,y,font,col,al='left')=>{g.font=font;g.fillStyle=col;g.textAlign=al;g.textBaseline='alphabetic';g.fillText(s,x,y)};
+  const mono=s=>`${s}px ui-monospace, Menlo, Consolas, 'Courier New', monospace`;
+  g.fillStyle='#1a0f2b';g.fillRect(0,0,EXW,rawH);
+  const gl=g.createRadialGradient(350,120,0,350,120,950);gl.addColorStop(0,'#3a1c5a');gl.addColorStop(1,'rgba(26,15,43,0)');
+  g.fillStyle=gl;g.fillRect(0,0,EXW,700);
+  g.imageSmoothingEnabled=false;
+  if(hg)g.drawImage(hg,EXM,34,104,142);
+  {let fs=16;g.font=mono(fs);while(g.measureText(state).width>EXW-2*EXM&&fs>9){fs--;g.font=mono(fs)}txt(state,EXW-EXM,30,mono(fs),'#8a76a6','right')}
+  txt('Time-Travel Planner',EXM+134,96,F(700,64),'#f1e9fa');
+  txt('NecroMerger',EXM+134,144,F(500,32),'#bfa8d6');
+  g.drawImage(img,EXM,EXTOP,EXIW,hpx);
+  /* the SVG import lays text out a few px taller than the page, so trim to the card's real bottom border */
+  const col=g.getImageData(Math.round(EXW/2),0,1,rawH).data;
+  let bottom=rawH-1;
+  for(let y=rawH-1;y>=0;y--){const i=y*4;
+    if(Math.abs(col[i]-127)<16&&Math.abs(col[i+1]-184)<16&&Math.abs(col[i+2]-204)<16){bottom=y;break}}
+  const H=Math.min(rawH,bottom+1+EXBOT),cv=document.createElement('canvas');cv.width=EXW;cv.height=H;cv.getContext('2d').drawImage(t,0,0);
+  const blob0=await new Promise(res=>cv.toBlob(res,'image/png'));
+  const blob=new Blob([addTextChunk(new Uint8Array(await blob0.arrayBuffer()),'TimeTravel',state)],{type:'image/png'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  host.innerHTML='';
+}
+
 /* ======== DRALLIEIV HELPER LINKS (#<13 digits>-<4 digits>) ======== */
 const HELPER_BASE='https://drallieiv.github.io/NecroMerger-Inventor/';
 function helperUrl(){const d=id=>Math.min(9,S.plan[id]|0);return HELPER_BASE+'#'+[1,2,3,4,5,6,7,8,9,10,11,12,13].map(d).join('')+'-'+[101,102,103,104].map(d).join('')}
@@ -1358,7 +1481,7 @@ async function loadFromFile(f){
   if(!f||!/\.png$/i.test(f.name||'')&&!/^image\/png$/i.test(f.type||'')){toast('Please choose a PNG image');return false}
   if(f.size>MAX_IMPORT_BYTES){toast('Image is too large (8 MB maximum)');return false}
   let s=null;try{const buf=new Uint8Array(await f.arrayBuffer());s=readTextChunk(buf,'TimeTravel')}catch(e){}
-  if(!s&&f.name&&/^NM-TimeTravel-[A-Za-z0-9_-]{3,300}\.png$/i.test(f.name))s=f.name;
+  if(!s&&f.name&&/^NM-(?:TimeTravel|TTP-(?:LEG|EXP))-[A-Za-z0-9_-]{3,300}\.png$/i.test(f.name))s=f.name;
   if(!s){toast('No save data found in this image');return false}
   const r=loadAny(s);if(r){closeSheet();toast(r==='helper'?'Planner updated':'Loaded');return true}
   toast('Invalid save data');return false}
@@ -1427,7 +1550,7 @@ function effSheet(){
     if(isTercet)return `<div class="lc${cls}${prismCls}${idClass}"><div class="lc-icon-row"><button type="button" class="lc-arrow fp-arrow" data-prism-shift="-1" aria-label="Previous Tercet cost" title="Previous Tercet cost">&#8249;</button>${tercetImg}<button type="button" class="lc-arrow fp-arrow" data-prism-shift="1" aria-label="Next Tercet cost" title="Next Tercet cost">&#8250;</button></div><div class="lc-n">${name}</div>${body}</div>`;
     return `<div class="lc${cls}${prismCls}${idClass}">${img}<div class="lc-n">${name}</div>${body}</div>`};
   const groupRow=g=>{const items=LEG.filter(l=>l.grp===g&&(st?STN.some(s=>s.leg===l.id):runeCostOf(l.id))).map(card);if(!items.length)return '';return `<div class="lc-row">${items.join('')}</div>`};
-  const header=`<div class="infotxt"><div class="popline">Tare: sets counts to zero</div><div class="popline">${S.tm.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</div></div>
+  const header=`<div class="infotxt"><div class="popline">Tare: sets counts to zero (Pending/Planned)</div><div class="popline">${S.tm.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</div></div>
   <div class="poprow"><button class="mini popeff" id="pop-eff" aria-pressed="${S.tm.eff?'true':'false'}">${S.tm.eff?'Effective costs':'Base costs'}</button><button class="mini" id="pop-view">${st?'Stations':'Legendaries'}</button></div>`;
   const coreGroups=GROUP_IDS.filter(g=>g!==LAST_GROUP).map(groupRow).filter(Boolean).join('');
   if(st){
@@ -1470,6 +1593,7 @@ restoreStoredState();
 if(location.hash.length>1&&location.hash.length<=4096){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){h=''}const before=encodeState();if(loadAny(h)&&encodeState()!==before)setTimeout(()=>toast('Loaded from link'),400)}
 render();
 </script>
+<div id="ex-leg-host" aria-hidden="true"><div class="frame tmleg" id="ex-leg-card"></div></div>
 </body>
 </html>
 

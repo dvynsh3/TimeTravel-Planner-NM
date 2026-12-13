@@ -22,11 +22,12 @@
 - **Spend a budget:** enter your current shards and the additional shards you expect (it can follow the calculator), tap experiments to buy them level by level, and be stopped before you overspend.
 - **Estimate shard yield:** combine Devourer max level, feat tier, legendaries and "Other" %, with a full breakdown and the amount needed to advance a level.
 - **See how many legendaries fit:** a counter such as (9/40) tracks the legendaries you chose against the tile limit for your run, with Store-O and Unstable Rift selectable.
-- **Plan legendaries and runes:** see the runes your legendaries need, including applicable free-station discounts (Effective costs) and a Tare button for what you already own. Group 5 construction and Meteor / 2D Printer / Floating Prism max-level-station costs are not reduced by Effective costs.
+- **Plan legendaries and runes:** see the runes your legendaries need, including applicable free-station discounts (Effective costs) and a Tare button for what you already own. With Tare on, each legendary's count box reads **pending/planned** (for example `4/9`): the pending part is editable, the planned total is worked out for you. Group 5 construction and Meteor / 2D Printer / Floating Prism max-level-station costs are not reduced by Effective costs.
+- **Track completion:** the "Own one of each legendary above" card has a progress bar above the `n/12 owned` count.
 - **Game v1.83 legendaries:** **Singularity**, **Binary** and **Tercet** are Group 5 additions, max one each, +50%; a +100% Group 5 bonus applies when all three are owned. **Singularity** uses Lvl2 Meteors; **Binary** uses Lvl2 2D Printers; **Tercet** uses two Lvl2 Floating Prisms. Their max-level station icons are Meteor, 2D Printer and Floating Prism.
 - **Floating Prism cost planning:** choose Floating Prism under Current Max Level Stations. In-card `‹` / `›` arrows cycle between the three actual Prism-cycle costs. Cost has three columns × two rows. Selected counts as one max-level Floating Prism; unselected counts as none. Tercet uses Lvl2 Prism + Gravity Disruptor; Gravity Disruptor costs 200 Cosmic Runes. See `CHANGELOG.md`.
 - **Record what you hold:** enter runes and max-level stations you already have so the counts shrink to what is still needed.
-- **Share a setup:** copy a link, or export a PNG dashboard that carries your save inside it. Load back either by pasting, uploading or dragging the image onto the page.
+- **Share a setup:** copy a link, or export a PNG that carries your save inside it. The export popup has one button that switches between **Experiments** (the dashboard of experiment levels) and **Legendaries** (the legendaries card as it appears in the app, including runes needed, group bonuses and the completion progress). Files are named `NM-TTP-EXP-<state>.png` and `NM-TTP-LEG-<state>.png` and load back either by pasting, uploading or dragging the image onto the page.
 - **Work with the community planner:** paste a Drallieiv Helper link to load its selection, or open the helper with your current picks.
 - **Avoid spoilers:** Level 100+ experiments, dropdown rows and feat tiers stay hidden until you turn spoilers on.
 
@@ -50,7 +51,8 @@ On a wide screen the calculator stays on the left while the spender or planner f
 3. Check the **Total cost** at the bottom and the inventions unlocked.
 4. Open the hourglass (calculator) tab, choose a Devourer max level, and add your legendaries with the + buttons.
 5. Result: the Time Shards total at the bottom updates live, and the runes needed appear in the legendaries card.
-6. Optional: use the Tare button to account for the legendaries you already have in your lair, and tap the runes to enter your current runes and max-level stations.
+6. Optional: use the Tare button to account for the legendaries you already have in your lair (counts then read pending/planned), and tap the runes to enter your current runes and max-level stations.
+7. To share a screenshot, open **Export**, switch the mode button to **Legendaries** or **Experiments**, then **Export to PNG**.
 
 On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 
@@ -65,6 +67,7 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 | Read and write Drallieiv Helper links | Own format only | Selections carry across both tools. |
 | Meta CSP + explicit import/storage validation | Relying on no injected content | One static file cannot set response headers; defence in depth blocks remote scripts/objects/frames/outbound connections and rejects hostile saved/shared data. Inline script/style remains necessary; no server-side header hardening is available on Pages. |
 | Check results against community sources | Trusting my own formulas | See Evidence. |
+| The legendaries PNG is the app's own card, rasterised | A second hand-drawn layout | The picture matches the tool, and colours, fonts, icons and layout come from one place. |
 
 **What I left out on purpose**
 - **Predicting shards earned per run:** the game's randomness makes it unreliable.
@@ -91,6 +94,7 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 - Works offline after the first load. It is served by GitHub Pages.
 
 ## Evidence
+- v2.1.5 Chromium checks on 2026-12-13: export popup opens on **Experiments** and the single mode button switches to **Legendaries**, which shows only **Tare costs** and **Effective costs**; toggling those two does not change `S.tm.tared` / `S.tm.eff`; tare count boxes read `0/5` after Tare and `4/9` after four more (planned 9, tare 5), returning to a plain number with Tare off; legendary names are gold and the per-legendary total bonus reads `(+50%)` in smaller neutral grey; the completion progress bar tracks `7/12` as 58.33%; the legendaries PNG exported at 1500 × 2763 with the runes card (shard icon + total, no buttons or info popup), gold separator, dimmed unowned icons and a 20 px bottom margin; Experiments export still downloads as `NM-TTP-EXP-<state>.png`; `loadState` accepts the `NM-TTP-LEG-` and `NM-TTP-EXP-` filename prefixes as well as `NM-TimeTravel-`; no console errors. No Firefox / Safari / iOS / Android hardware retest or in-game verification in this session.
 - v2.1.4 Chromium checks on 2026-12-11: **Seasoning Experiment II** `id:101` generated effects exactly `x1 » x10`, `x10 » x20`, `x20 » x30`, `x30 » x40`, `x40 » x50`, `x50 » x60`, `x60 » x70`, `x70 » x80`, `x80 » x100`; rendered Lv1–Lv9 output checked; comparison against v2.1.3 found only `id:101` changed; **Seasoning Experiment** `id:1`, other experiment costs/effects, Group 5, Floating Prism, security, saved-data, and rendering code unchanged; format-v8 + format-v9 share-link checks; no console errors; application + service-worker syntax; manifest JSON; source scans. No Firefox / Safari / iOS / Android hardware retest or in-game verification in this session.
 - 69 of 69 comparable random setups matched UncleMumble's spreadsheet Time Shard total exactly, and 48 of 48 matched its base rune totals, measured by an automated browser test against a LibreOffice recalculation of the sheet, on 2026-11-25, n=74 setups (5 level-40 setups excluded because of the sheet's lookup error). The test allowed for the Soul Stalker inconsistency in the spreadsheet. I also checked the shard amounts in the app against my own max level 50 and max level 60 runs. Those earlier checks predate v1.83 content in this v2.1.0 build.
 - v2.1.0 Playwright Chromium checks on 2026-12-09: rendering, v1.83 feat caps, Group 5 math, prism-cycle rune helpers, station icons/costs, old format-v8 + current format-v9 share-link compatibility, PNG export/re-import, malformed/oversize rejection, prototype-pollution + payload rejection, CSP, no external requests, offline reload, cache bump. Nothing was tested in-game.
@@ -98,7 +102,7 @@ On a phone, use your browser's "Add to Home Screen" for an app-like icon.
 - No usage numbers collected yet.
 
 ## Version history
-Latest: **v2.1.4** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
+Latest: **v2.1.5** (2026-12-13). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
 | Version | Date | What changed for the user |
 |---|---|---|
 | v1.0.0 | 2026-11-21 | First public site: installable, works offline |
@@ -112,6 +116,7 @@ Latest: **v2.1.4** (2026-12-11). Full detail in [CHANGELOG.md](CHANGELOG.md) and
 | v2.1.2 | 2026-12-11 | G1–G4 completion count; restored station grid; last-row Floating Prism width; three-cycle costs; Information G5 layout and arrows; alignment |
 | v2.1.3 | 2026-12-11 | Effective costs no longer discounts Group 5 construction; Meteor / 2D Printer / Floating Prism match base costs |
 | v2.1.4 | 2026-12-11 | Seasoning Experiment II post-100 per-level Food multipliers corrected through Lv9 `x80 » x100` |
+| v2.1.5 | 2026-12-13 | Legendaries PNG export from the app's own card; one-button export mode switch; Tare count boxes read pending/planned; gold legendary names with `(+%)` totals; completion progress bar; `NM-TTP-*` filenames |
 
 Earlier versions are archived builds restored from local backups; the source at each tag is the repository snapshot at upload, not the original code for that version. The v0.x entries in the changelog describe builds that no longer exist as files.
 

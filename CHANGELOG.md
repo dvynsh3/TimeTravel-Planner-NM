@@ -3,6 +3,30 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.5] - 2026-12-13
+
+**Legendaries PNG export, Tare counts shown as pending/planned, and a progress bar on the "Own one of each legendary above" card.** Shard costs, rune costs, saved data and share links are unchanged.
+
+### Added
+
+- **Legendaries PNG export.** The export popup now has one mode button showing the current mode; tap it to switch between **Experiments** and **Legendaries**. Experiments is the default and its toggles are unchanged (`Show names`, `Show description`, `Using Spender`, `Show Lvl 100+`). Legendaries mode has only `Tare costs` and `Effective costs`. Both default to the app's current Tare and Effective costs state when the popup opens, never write back to the app state, and are not part of the share string.
+- The legendaries sheet is the app's own card: the same markup, stylesheet, fonts, pixel icons, group colours and dimmed unowned silhouettes, laid out at 640 CSS px and rasterised into a 1500 px wide sheet under the same header as the experiments export (logo, title, `NecroMerger`, state string, `#1a0f2b` background and glow). It carries the runes card (time-shard total as icon + number, no Base/Tare buttons and no info popup), groups 1–4, the completion card with its progress bar, then Group 5. The sheet is trimmed to the card's real bottom border plus a 20 px margin, so nothing is clipped and the image is simply tall.
+- **Export filenames:** `NM-TTP-EXP-<state>.png` and `NM-TTP-LEG-<state>.png`. Both embed the usual `TimeTravel` text chunk, so either can be loaded back; the filename fallback and `loadState` now accept `NM-TTP-LEG-` and `NM-TTP-EXP-` as well as `NM-TimeTravel-`.
+- **Completion progress bar** above the `n/12 owned` line in the `Own one of each legendary above` card, in the app and in the legendaries PNG.
+
+### Changed
+
+- **Tare count boxes** read **pending/planned** while Tare is on — for example `0/5` right after Tare, then `4/9` after adding four more. Only the pending number is editable; the `/planned` part is plain text. With Tare off the box shows a single number again. The planned total is still what drives shards, group bonuses and rune costs, and planning below the tare shows the pending value as negative (the runes card shows the refund).
+- **Legendary tile styling:** names are gold, and the per-legendary total bonus is bracketed, such as `(+50%)`, and shown smaller in the app's neutral grey under the count controls.
+- **Tare note** now reads `Tare: sets counts to zero (Pending/Planned)` in the legendaries card and in the Information popup.
+- **Service worker cache** bumped `time-travel-planner-v2.1.4` → `time-travel-planner-v2.1.5`. No shard-cost, formula, rune, Group 5, security, storage-key, save-format or shared-link schema change. Format-v8 reading / format-v9 output and `inventorPlanner.v1` are unchanged.
+
+### Verification
+
+- Extracted application + service-worker syntax and manifest JSON checks.
+- Chromium checks on 2026-12-13: export popup opens on Experiments; the mode button switches to Legendaries and back, showing only the two legendaries toggles; toggling export Tare/Effective does not change the app's Tare/Effective state; the Tare count box reads `0/5` after Tare and `4/9` after four more, and returns to a plain number with Tare off; gold names and `(+50%)` totals render; the completion bar tracks `7/12` as 58.33%; the legendaries PNG exports at 1500 × 2763 with no clipped frame and a 20 px bottom margin; the Experiments export still downloads with its original layout; `loadState` round-trips `NM-TTP-LEG-`, `NM-TTP-EXP-` and `NM-TimeTravel-` strings; no console errors.
+- **Not verified:** Firefox / Safari / iOS / Android hardware, actual NecroMerger purchase checks, fresh GitHub Pages deployment. v2.1.4 checks are not claimed as retested in v2.1.5 except the checks listed here.
+
 ## [v2.1.4] - 2026-12-11
 
 **Seasoning Experiment II (post-100) per-level Food multipliers updated; costs, saved data, and compatibility are unchanged.**
