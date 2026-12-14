@@ -263,6 +263,7 @@ h2.sec{font-size:17px;margin:16px 0 4px}
 .rshard{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:700;color:#fff}
 .rshard img{width:26px;height:26px;image-rendering:pixelated}
 .ex-rnmode{white-space:pre;overflow:hidden;margin:0 0 8px;font-size:14px;line-height:1.3}
+.ex-tarenote{margin:10px 0 0;font-size:15px;color:var(--muted)}
 .tile.ex{flex-direction:row;align-items:center;gap:8px;padding:8px;text-align:left}
 .tile.ex>img{width:64px;height:64px;flex:none}
 .tile.ex .tx{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
@@ -1125,7 +1126,7 @@ function updateTM(){
   const rn=runesNeeded();RUNES.forEach(([k])=>{const el=$('rn-v-'+k);el.textContent=fmtRune(rn[k]);el.classList.toggle('neg',rn[k]<0)});
   $('rn-tare').classList.toggle('on',ta);$('rn-tare').setAttribute('aria-pressed',ta?'true':'false');
   $('rn-eff').textContent=t.eff?'Effective costs':'Base costs';$('rn-eff').setAttribute('aria-pressed',t.eff?'true':'false');
-  $('rn-mode').textContent=(ta?'Tare: sets counts to zero (Pending/Planned)\n':'')+(t.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.');fitMode();
+  $('rn-mode').textContent=(ta?'Tare: sets counts to zero, shows (Pending/Total)\n':'')+(t.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.');fitMode();
   $('rn-note').textContent='Click the runes to add current amounts';
   {const c=capInfo(),el=$('lg-cap');el.textContent=t.ignoreCap?`(${c.xx})`:`(${c.xx}/${c.yy})`;el.classList.toggle('full',!t.ignoreCap&&c.xx===c.yy);el.classList.toggle('over',!t.ignoreCap&&c.xx>c.yy)}
   $('lg-total').textContent=fmtPct(lg.pct)+'%';
@@ -1398,6 +1399,7 @@ function exLegCardHTML(o){
   h+=`<div class="runes"><div class="runes-h"><span>Runes needed</span><span class="rshard"><img class="px" src="${IMG.sf23}" alt="">${full(r.total)}</span></div>`
     +`<p class="note ex-rnmode">${o.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</p>`
     +`<div class="rgrid">${RUNES.map(([k])=>`<div class="rc"><img class="px" src="${IMG['rune_'+k]}" alt=""><b class="${rn[k]<0?'neg':''}">${fmtRune(rn[k])}</b></div>`).join('')}</div></div>`;
+  if(o.tare)h+=`<p class="note ex-tarenote">Showing Pending/Total legendaries below</p>`;
   lg.groups.filter(g=>g.g!==LAST_GROUP).forEach(g=>{h+=exLegGroup(g,lg.items,o,tr)});
   h+=`<div class="comp${lg.all?' on':''}"><div class="cp-l"><div class="comp-t">Own one of each legendary above</div><div class="pg"><i style="width:${(lg.types/tot*100).toFixed(2)}%"></i></div><div class="note">${lg.types}/${tot} owned</div></div><span class="pill">${lg.all?CHECK:''}<span>+${COMPLETION}%</span></span></div>`;
   h+=exLegGroup(lg.groups.find(g=>g.g===LAST_GROUP),lg.items,o,tr);
@@ -1550,7 +1552,7 @@ function effSheet(){
     if(isTercet)return `<div class="lc${cls}${prismCls}${idClass}"><div class="lc-icon-row"><button type="button" class="lc-arrow fp-arrow" data-prism-shift="-1" aria-label="Previous Tercet cost" title="Previous Tercet cost">&#8249;</button>${tercetImg}<button type="button" class="lc-arrow fp-arrow" data-prism-shift="1" aria-label="Next Tercet cost" title="Next Tercet cost">&#8250;</button></div><div class="lc-n">${name}</div>${body}</div>`;
     return `<div class="lc${cls}${prismCls}${idClass}">${img}<div class="lc-n">${name}</div>${body}</div>`};
   const groupRow=g=>{const items=LEG.filter(l=>l.grp===g&&(st?STN.some(s=>s.leg===l.id):runeCostOf(l.id))).map(card);if(!items.length)return '';return `<div class="lc-row">${items.join('')}</div>`};
-  const header=`<div class="infotxt"><div class="popline">Tare: sets counts to zero (Pending/Planned)</div><div class="popline">${S.tm.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</div></div>
+  const header=`<div class="infotxt"><div class="popline">Tare: sets counts to zero, shows (Pending/Total)</div><div class="popline">${S.tm.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</div></div>
   <div class="poprow"><button class="mini popeff" id="pop-eff" aria-pressed="${S.tm.eff?'true':'false'}">${S.tm.eff?'Effective costs':'Base costs'}</button><button class="mini" id="pop-view">${st?'Stations':'Legendaries'}</button></div>`;
   const coreGroups=GROUP_IDS.filter(g=>g!==LAST_GROUP).map(groupRow).filter(Boolean).join('');
   if(st){

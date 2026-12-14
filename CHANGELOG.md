@@ -3,6 +3,22 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.6] - 2026-12-14
+
+**Tare wording now says Pending/Total, and the legendaries PNG carries the same reminder under its runes card.** Shard costs, rune costs, saved data and share links are unchanged.
+
+### Changed
+
+- **Tare note:** the calculator's runes card and the Information popup now read `Tare: sets counts to zero, shows (Pending/Total)`. The count boxes themselves are unchanged (`0/5`, `4/9`), and the pending half is still the only editable one.
+- **Legendaries PNG:** when the sheet's Tare toggle is on, a muted line under the runes card reads `Showing Pending/Total legendaries below`; with Tare off the sheet is unchanged.
+- **Service worker cache** bumped `time-travel-planner-v2.1.5` → `time-travel-planner-v2.1.6`. No shard-cost, formula, rune, Group 5, security, storage-key, save-format or shared-link schema change. Format-v8 reading / format-v9 output and `inventorPlanner.v1` are unchanged.
+
+### Verification
+
+- Extracted application + service-worker syntax and manifest JSON checks.
+- Chromium checks on 2026-12-14: the calculator note reads `Tare: sets counts to zero, shows (Pending/Total)`; with the export Tare toggle on the sheet shows `Showing Pending/Total legendaries below` between the runes card and Group 1, and exports at 1500 × 2829 with no clipping; with Tare off the line is absent and the sheet stays 1500 × 2763; no console errors.
+- **Not verified:** Firefox / Safari / iOS / Android hardware, actual NecroMerger purchase checks, fresh GitHub Pages deployment. v2.1.5 checks are not claimed as retested in v2.1.6 except the checks listed here.
+
 ## [v2.1.5] - 2026-12-13
 
 **Legendaries PNG export, Tare counts shown as pending/planned, and a progress bar on the "Own one of each legendary above" card.** Shard costs, rune costs, saved data and share links are unchanged.
