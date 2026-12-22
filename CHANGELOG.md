@@ -3,6 +3,25 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.8] - 2026-12-22
+
+**Legendary tiles now show the Time Shards the next additional copy of that legendary will give, above the −/+ controls.** Shard costs, runes, formulas, saved data and share strings are unchanged.
+
+### Changed
+
+- **Legendary tile preview line.** The `(+xx%)` line that sat under the −/+ controls now sits above them, directly under the `+first% / +extra%` bonus line, and shows the Time Shard icon followed by the Time Shards the next additional copy of that legendary will give (for example `[shard icon] 225`), without brackets. The amount text stays centred in the tile, aligned with the count below it, while the Time Shard icon sits to its left with a small gap.
+  - At count 0 it shows what the first copy gives (Lich: 10%); at count 1 or more it shows what the next extra copy gives (Lich: 5% each). It is the exact increase in the Time Machine's shard total, rounded down, if that copy were added, so it also includes any group set bonus or "one of each" bonus that the copy would complete.
+  - It previews the next copy, not the total contributed by copies already owned. In Group 1, once all three legendaries are owned at least once, all three tiles show the same extra-copy amount regardless of their individual counts (for example 2 / 5 / 3 all show the same value); pressing + on any of them raises the total by that amount.
+  - At a legendary's own cap (Archdemon, Robo Chicken and Shield Bot at 4; The Cursed, The Colossus, The Infernal, Singularity, Binary and Tercet at 1) it shows `0`. At the tile limit the preview still shows the gain the next copy would give while + stays disabled until a tile is freed or **Ignore limits** is turned on. With Tare on, the preview uses the planned total count. Hovering the line shows a tooltip naming the legendary.
+- **Tile styling:** the dimmed silhouette filter now applies only to the legendary's own tile image, so the Time Shard icon in the preview line is shown in full colour.
+- **Service worker cache** bumped `time-travel-planner-v2.1.7` → `time-travel-planner-v2.1.8`. No shard-cost, formula, rune, Group 5, security, storage-key, save-format or shared-link schema change. Format-v8 reading / format-v9 output and `inventorPlanner.v1` are unchanged. The legendaries PNG export is unchanged: its tiles still show the owned count and `(+xx%)`.
+
+### Verification
+
+- Extracted application + service-worker syntax and manifest JSON checks.
+- Chromium checks on 2026-12-22: tile order is image → name → `+first% / +extra%` → preview line → −/+ controls; the preview line shows the 14 px Time Shard icon in full colour followed by the amount with no brackets and has a tooltip naming the legendary; the amount text is centred on the tile and aligns with the count box centre below, with the icon to its left (checked at 488 px); for all 15 legendaries at level 60 / tier 20 / Other 100%, adding the first copy (0→1) and, where allowed, a second copy (1→2) raises the Time Machine total by exactly the number shown (Lich 450 then 225; Reaper 900 then 450; Shield Bot 1350 then 675; Soul Stalker 1800 then 900; The Cursed 1800; Singularity 2250); group completion is included (Harpy at 0 with Lich 1 and Gorgon 2 shows 1350 = first 10% + set 20%; Cyclops at 0 with Reaper 1 and Archdemon 4 shows 2700 = first 20% + set 40%); Group 1 with Lich 2, Gorgon 5 and Harpy 3 shows 225 on all three tiles and each + raises the total by 225, and after adding one to each (3 / 6 / 4) all three still show 225; maxed legendaries show `0` with + disabled (Archdemon 4, The Cursed 1); at the tile limit (level 40, 33 legendaries, `(33/33)`) + is disabled while previews still show 41, and with **Ignore limits** on + works and raises the total by 41; Tare with Lich planned 2 / tare 1 reads `1` and `/2` and previews 225; large values (level 1000, tier 39, Other 819.1%, 3 extra sets) shorten to `6.52m`, `13.04m`, `26.08m` and `195.66m` and fit in 3-column tiles at 320 px and 488 px widths; desktop layout checked in a 1000 px-wide frame; no console errors.
+- **Not verified:** Firefox / Safari / iOS / Android hardware, actual NecroMerger in-game checks, fresh GitHub Pages deployment. v2.1.7 checks are not claimed as retested in v2.1.8 except the checks listed here.
+
 ## [v2.1.7] - 2026-12-22
 
 **Save slots and a one-level undo in the Save and Export popup, the `Experiments / Legendaries` mode label, and community links moved into the Information popup.** Shard costs, runes, formulas and share strings are unchanged.

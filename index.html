@@ -241,8 +241,8 @@ h2.sec{font-size:17px;margin:16px 0 4px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
 .tile{background:#12051e99;border:2px solid var(--edge-d);border-radius:6px;padding:6px 3px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0}
 .tile.own{border-color:var(--gc);background:#12051e}
-.tile img{width:64px;height:64px;image-rendering:pixelated;filter:brightness(0) opacity(.45)}
-.tile.own img{filter:none}
+.tile>img{width:64px;height:64px;image-rendering:pixelated;filter:brightness(0) opacity(.45)}
+.tile.own>img{filter:none}
 .tn{font-size:16px;font-weight:700;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;color:var(--gold)}
 .tb{font-size:14px;color:var(--muted);white-space:nowrap}
 .ctr{display:flex;align-items:center;gap:2px}
@@ -254,7 +254,9 @@ h2.sec{font-size:17px;margin:16px 0 4px}
 .cn{width:1ch;min-width:1ch;padding:0;margin:0;background:none;border:0;color:#fff;text-align:right;font-family:inherit;font-size:19px;font-weight:700}
 .cn:focus{outline:none}
 .cy{color:var(--muted);font-size:19px;font-weight:700;white-space:nowrap}
-.tc{font-size:13px;font-weight:600;color:#a89cbc;height:1.2em}
+.tc{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#a89cbc;height:1.2em;line-height:1;white-space:nowrap}
+.tcv{position:relative;display:inline-block}
+.tc img{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:3px;width:14px;height:14px;image-rendering:pixelated}
 /* "Own one of each legendary above" progress */
 .cp-l{flex:1;min-width:0}
 .pg{height:10px;margin:7px 0 5px;border-radius:5px;background:#071f3f;border:1px solid #78a5ff55;overflow:hidden}
@@ -988,6 +990,13 @@ function calcTM(){
   const earn=Math.floor(exact+1e-9),curAll=Math.max(0,Math.floor(+S.cur||0)),cur=(S.incCur!==false)?curAll:0;
   return {base,fm,lg,other,exact,earn,curAll,cur,total:earn+cur};
 }
+function legNextShards(id,baseEarn){
+  const t=S.tm,l=LEG.find(x=>x.id===id);if(!l)return 0;
+  const n=Math.max(0,t.leg[id]|0),mx=l.max||999;if(n>=mx)return 0;
+  const cnt=Object.assign({},t.leg);cnt[id]=n+1;
+  const pct=calcLeg(cnt).pct,exact=(TM_BASE[t.lvl]||0)*(100+t.feats*10)*pct*(+t.other||0)/1e6;
+  return Math.max(0,Math.floor(exact+1e-9)-baseEarn);
+}
 
 function capSheet(){
   const c=capInfo(),ign=!!S.tm.ignoreCap,st=tileSel('Store'),rf=tileSel('Rift');
@@ -1086,8 +1095,8 @@ const tareActive=()=>!!S.tm.tared;
 
 /* legendaries card (built once, then updated in place so typing never loses focus) */
 function tile(l){return `<div class="tile" id="lg-t-${l.id}"><img class="px" src="${IMG['leg_'+l.id]}" alt=""><div class="tn">${l.name}</div><div class="tb">${l.max===1?`+${l.first}%`:`+${l.first}% / +${l.extra}%`}</div>
- <div class="ctr"><button class="cb" data-leg="${l.id}" data-d="-1" aria-label="Remove one ${l.name}">${MINUS}</button><div class="cnw"><input class="cn" id="lg-n-${l.id}" data-leg="${l.id}" inputmode="numeric" autocomplete="off" value="0" aria-label="${l.name} count"><span class="cy" id="lg-y-${l.id}"></span></div><button class="cb" id="lg-p-${l.id}" data-leg="${l.id}" data-d="1" aria-label="Add one ${l.name}">${PLUS}</button></div>
- <div class="tc" id="lg-c-${l.id}">-</div></div>`}
+ <div class="tc" id="lg-c-${l.id}" title="Time Shards the next ${l.name} will give"></div>
+ <div class="ctr"><button class="cb" data-leg="${l.id}" data-d="-1" aria-label="Remove one ${l.name}">${MINUS}</button><div class="cnw"><input class="cn" id="lg-n-${l.id}" data-leg="${l.id}" inputmode="numeric" autocomplete="off" value="0" aria-label="${l.name} count"><span class="cy" id="lg-y-${l.id}"></span></div><button class="cb" id="lg-p-${l.id}" data-leg="${l.id}" data-d="1" aria-label="Add one ${l.name}">${PLUS}</button></div></div>`}
 function buildLeg(){
   let h=`<div class="lg-head"><div><h2 class="lg-h"><button class="lgh" id="lg-cap-btn" aria-label="Legendary tile limits">Legendaries <span id="lg-cap"></span></button></h2><div class="note" id="lg-sum"></div></div><div class="lg-total" id="lg-total">100%</div></div>
   <div class="runes"><div class="runes-h"><span>Runes needed</span><button class="infob" id="rn-eff-info" aria-label="About effective costs">${INFO}</button></div>
@@ -1124,7 +1133,7 @@ function updateTM(){
     if(document.activeElement!==inp){inp.value=pend;inp.style.width=Math.max(1,String(pend).length)+'ch'}
     $('lg-y-'+id).textContent=ta?'/'+i.n:'';
     {const pb=$('lg-p-'+id);if(pb)pb.disabled=i.n>=(i.l.max||999)||(!t.ignoreCap&&capInfo().xx>=capInfo().yy)}
-    $('lg-c-'+id).textContent=i.n?'(+'+fmtPct(i.v)+'%)':'-';$('lg-t-'+id).classList.toggle('own',i.n>0)});
+    $('lg-c-'+id).innerHTML=`<span class="tcv">${shardImg()}${short(legNextShards(id,r.earn))}</span>`;$('lg-t-'+id).classList.toggle('own',i.n>0)});
   lg.groups.forEach(g=>{$('lg-g-'+g.g).classList.toggle('on',g.done);
     for(let i=0;i<3;i++)$(`lg-d-${g.g}-${i}`).classList.toggle('on',i<g.owned);
     $('lg-s-'+g.g).innerHTML=g.done?`${t.hack>0?`<b class="gn">${g.claims}/${g.cap}</b>`:CHECK}<span>Set +${g.bonus}%</span>`:`<span>All 3: +${GROUP_SET[g.g]}%</span>`});
