@@ -37,7 +37,7 @@
 html{background:var(--bg);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
 body{margin:0;background:var(--bg);color:var(--text);
   font-family:PxNum,Px,system-ui,sans-serif;font-synthesis:none;font-size:18px;line-height:1.3;letter-spacing:.2px;
-  -webkit-tap-highlight-color:transparent;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));}
+  -webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
 img.px{image-rendering:pixelated}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .wrap{max-width:640px;margin:0 auto;padding:0 12px}
@@ -309,6 +309,9 @@ body.lock{overflow:hidden}
   border:2px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;padding:0 12px calc(16px + env(safe-area-inset-bottom,0px));animation:up .18s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;background:var(--panel-d);padding:12px 0 8px;font-size:21px}
+.sheet-act{display:flex;align-items:center;gap:8px}
+.sheet-head .rs{width:30px;height:30px}
+.sheet-head .rs svg{width:14px;height:14px}
 .xbtn{width:36px;height:36px;padding:0;background:#a23a4c;border:2px solid #d27a8a;border-radius:6px}
 .xbtn svg{width:20px;height:20px;display:block;margin:auto}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px;margin:5px 0;border:2px solid var(--edge-d);background:var(--panel);
@@ -390,8 +393,14 @@ body.lock{overflow:hidden}
 .ex-grid .mini{font-size:17px;padding:11px 6px;white-space:normal;line-height:1.15;text-align:center}
 .ex-mode{margin-top:16px}
 .ex-mode .mini{width:100%;font-size:18px;padding:11px 6px}
-.credits .btn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:10px 4px;font-size:17px}
-@media (max-width:360px){.credits .btn{font-size:14px;padding:10px 2px}}
+.ex-m-on{color:#fff}
+.ex-m-off,.ex-m-sep{color:var(--muted)}
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sv-grid .mini{font-size:17px;padding:11px 6px;white-space:normal;line-height:1.15;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sv-hint{margin:8px 0 0;font-size:14px}
+.info-credits{justify-content:center;flex-wrap:wrap;gap:6px;margin-top:28px}
+.credits .btn{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:5px 9px;font-size:13px}
+@media (max-width:360px){.credits .btn{font-size:12px;padding:4px 7px}}
 .ex-hint{margin:8px 0 0;font-size:14px}
 .ex-hint a{color:var(--gold);text-decoration:underline}
 
@@ -666,11 +675,6 @@ html,body,#rightcol{overflow-anchor:none}
   
   <footer class="foot">
     <p class="note">Costs and formulas from the NecroMerger wiki &amp; community tools.</p>
-    <div class="actions credits">
-      <a class="btn" href="https://necromerger.wiki.gg/wiki/The_Inventor" target="_blank" rel="noopener noreferrer">Wiki</a>
-      <a class="btn" id="helper-link" href="https://drallieiv.github.io/NecroMerger-Inventor/" target="_blank" rel="noopener noreferrer">Drallieiv<br>Helper</a>
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/1Ug5sJjNoo6mfVeCaRA4wmGCiYNOfYy8OiheXtA-aV3E/edit?usp=sharing" target="_blank" rel="noopener noreferrer">UncleMumble<br>Calculator</a>
-    </div>
   </footer>
 </aside>
 </div>
@@ -688,7 +692,7 @@ html,body,#rightcol{overflow-anchor:none}
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-bg" id="sheet-bg"></div>
   <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div class="sheet-head"><b id="sheet-title"></b><button class="xbtn" id="sheet-x" aria-label="Close"></button></div>
+    <div class="sheet-head"><b id="sheet-title"></b><span class="sheet-act"><button class="rs" id="ex-undo" aria-label="Undo last load" hidden></button><button class="xbtn" id="sheet-x" aria-label="Close"></button></span></div>
     <div id="sheet-body"></div>
   </div>
 </div>
@@ -933,10 +937,9 @@ function cleanInt(v,d=0,max=1e15){if(typeof v!=='number'||!Number.isFinite(v))re
 function cleanNum(v,d=0,max=1e15){if(typeof v!=='number'||!Number.isFinite(v))return d;return Math.max(0,Math.min(max,v))}
 function cleanBool(v,d=false){return typeof v==='boolean'?v:d}
 function sanitizeCounts(v,ids,maxFor,omitZero=true){const out={};if(!isObj(v))return out;for(const id of ids){if(!hasOwn(v,id))continue;const n=cleanInt(v[id],0,maxFor(id)||0);if(n>0||!omitZero)out[id]=n}return out}
-function restoreStoredState(){
-  const raw=storedStateRaw;let bad=storedStateBad;
-  if(raw==null){if(bad)toast('Saved setup couldn’t be read — starting with defaults');return}
-  if(!isObj(raw)||hasBadKeys(raw)){toast('Saved setup couldn’t be read — starting with defaults');return}
+function applyStoredState(raw,bad){
+  if(raw==null){if(bad)toast('Saved setup couldn’t be read — starting with defaults');return false}
+  if(!isObj(raw)||hasBadKeys(raw)){toast('Saved setup couldn’t be read — starting with defaults');return false}
   const validMode=m=>m==='plan'||m==='tm'||m==='spend';
   if(raw.mode!==undefined&&!validMode(raw.mode))bad=true;
   if(raw.plan!==undefined&&!isObj(raw.plan))bad=true;
@@ -962,8 +965,10 @@ function restoreStoredState(){
   const stnIds=STN.map(s=>s.id);S.tm.stn=sanitizeCounts(tm.stn,stnIds,()=>1,false);for(const k in S.tm.stn)if(!S.tm.stn[k])delete S.tm.stn[k];
   S.tm.prismCycle=cleanInt(tm.prismCycle,0,2);S.tm.prismOwned=S.tm.stn.floatingprism?1:0;
   if(!S.tm.tared)S.tm.tare={};
-  if(bad)toast('Saved setup couldn’t be read — invalid fields were reset')
+  if(bad)toast('Saved setup couldn’t be read — invalid fields were reset');
+  return true
 }
+function restoreStoredState(){applyStoredState(storedStateRaw,storedStateBad)}
 
 const trunc=(n,d)=>{const p=Math.pow(10,d);return Math.floor(n*p+1e-9)/p};
 const short=n=>{n=Math.floor(n+1e-9);if(n<10000)return String(n);if(n<1e6)return trunc(n/1e3,1)+'k';if(n<1e9)return trunc(n/1e6,2)+'m';return trunc(n/1e9,2)+'b'};
@@ -999,9 +1004,9 @@ function capSheet(){
 
 /* sheet (bottom dropdown) */
 let sheetFn=null;
-function openSheet(title,fn){sheetFn=fn;$('sheet-title').textContent=title;$('sheet-body').innerHTML=fn();$('sheet').hidden=false;if(typeof fitNames==='function')fitNames();document.body.classList.add('lock');
+function openSheet(title,fn){sheetFn=fn;$('sheet-title').textContent=title;$('sheet-body').innerHTML=fn();$('sheet').hidden=false;if(typeof fitNames==='function')fitNames();document.body.classList.add('lock');updUndo();
   $('sheet-body').parentElement.scrollTop=0;const sel=$('sheet-body').querySelector('.opt.sel');if(sel)sel.scrollIntoView({block:'center'})}
-function closeSheet(){$('sheet').hidden=true;document.body.classList.remove('lock');sheetFn=null}
+function closeSheet(){$('sheet').hidden=true;document.body.classList.remove('lock');sheetFn=null;updUndo()}
 const gateRow=()=>spoilersOpen?`<button class="opt gate-opt" data-spoil="0"><span>Hide Level 100+ spoilers</span></button>`:`<button class="opt gate-opt" data-spoil="1">${WARN}<span>Show Level 100+ spoilers</span></button>`;
 function levelSheet(){
   const list=TM_LEVELS.filter(l=>l<=100||spoilersOpen);
@@ -1140,7 +1145,7 @@ function updateTM(){
   if(!inRender&&desk()&&!$('view-spend').hidden)renderSpend();
 }
 
-$('sheet-x').innerHTML=XICON;
+$('sheet-x').innerHTML=XICON;$('ex-undo').innerHTML=UNDO;
 buildLeg();
 $('bbt-lich').src=IMG.leg_lich;
 const oi=$('tm-in-other');
@@ -1177,8 +1182,10 @@ document.addEventListener('click',ev=>{
   if(t.id==='inv-reset'){S.tm.inv={};S.tm.stn={};S.tm.prismOwned=0;S.tm.prismCycle=0;$('sheet-body').innerHTML=sheetFn();updInv();updateTM();save();return}
   if(t.id==='pop-view'){popView=popView==='leg'?'stn':'leg';$('sheet-body').innerHTML=sheetFn();fitNames();return}
   if(t.id==='pop-eff'){S.tm.eff=!S.tm.eff;updateTM();save();$('sheet-body').innerHTML=sheetFn();fitNames();return}
-  if(t.id==='export-btn'){S.ex.spoil=spoilersOpen;S.ex.mode='exp';S.ex.tare=!!S.tm.tared;S.ex.eff=!!S.tm.eff;openSheet('Export',exportSheet);return}
-  if(t.id==='ex-load-btn'){const f=$('ex-load'),go=()=>{const r=loadAny(f.value);if(r){closeSheet();toast(r==='helper'?'Planner updated':'Loaded')}else toast('Invalid string')};
+  if(t.id==='export-btn'){S.ex.spoil=spoilersOpen;S.ex.mode='exp';S.ex.tare=!!S.tm.tared;S.ex.eff=!!S.tm.eff;openSheet('Save and Export',exportSheet);return}
+  if(t.dataset.sv){svClick(t.dataset.sv);return}
+  if(t.id==='ex-undo'){doUndo();return}
+  if(t.id==='ex-load-btn'){const f=$('ex-load'),go=()=>{const snap=JSON.stringify(S),r=loadAny(f.value);if(r){setUndo(snap);closeSheet();toast(r==='helper'?'Planner updated':'Loaded')}else toast('Invalid string')};
     if(f.value.trim()){go();return}
     navigator.clipboard.readText().then(x=>{f.value=x.trim();updLoad();go()}).catch(()=>{toast('Paste blocked: long-press the box');f.focus()});return}
   if(t.id==='ex-copy'){copyText($('ex-cur').value).then(ok=>toast(ok?'Copied':'Copy failed'));return}
@@ -1187,7 +1194,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ex-tare'){S.ex.tare=!S.ex.tare;t.classList.toggle('on',S.ex.tare);t.setAttribute('aria-pressed',S.ex.tare);return}
   if(t.id==='ex-eff'){S.ex.eff=!S.ex.eff;t.classList.toggle('on',S.ex.eff);t.setAttribute('aria-pressed',S.ex.eff);return}
   if(t.id==='ex-img'){$('ex-file').click();return}
-  if(t.id==='ex-png'){t.disabled=true;const fn=S.ex.mode==='leg'?exportLegendPNG:exportPNG;fn(S.ex).then(()=>toast('PNG saved')).catch(e=>{console.error(e);toast('Export failed')}).finally(()=>{t.disabled=false});return}
+  if(t.id==='ex-png'){saves.prev=shareLink(encodeState());saveSaves();t.disabled=true;const fn=S.ex.mode==='leg'?exportLegendPNG:exportPNG;fn(S.ex).then(()=>toast('PNG saved')).catch(e=>{console.error(e);toast('Export failed')}).finally(()=>{t.disabled=false});return}
   if(t.id==='add-reset'){if(S.live)return;S.live=true;syncLive();renderSpend();updateTM();save();return}
   if(t.id==='tm-b-lvl'){openSheet('Devourer Max Level',levelSheet);return}
   if(t.id==='tm-b-feats'){openSheet('Feat Tier',featsSheet);return}
@@ -1279,6 +1286,33 @@ function encodeState(){
 
 async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(e){try{const el=$('ex-cur');el.focus();el.select();el.setSelectionRange(0,99999);return document.execCommand('copy')}catch(e2){return false}}}
 
+/* ======== SAVES + UNDO ======== */
+const SAVES_KEY='inventorPlanner.saves.v1',SV_KEYS=['s1','s2','s3','prev'],SV_LABEL={s1:'setup-1',s2:'setup-2',s3:'setup-3',prev:'previous export'};
+let saves={s1:'',s2:'',s3:'',prev:''},undoSnap=null,svLast={};
+try{const raw=localStorage.getItem(SAVES_KEY);if(raw){const o=JSON.parse(raw);if(isObj(o))for(const k of SV_KEYS)if(typeof o[k]==='string'&&o[k].length<=4096)saves[k]=o[k]}}catch(e){}
+function saveSaves(){try{localStorage.setItem(SAVES_KEY,JSON.stringify(saves));return true}catch(e){return false}}
+function updUndo(){const b=$('ex-undo');if(!b)return;b.hidden=sheetFn!==exportSheet;b.disabled=!undoSnap}
+function setUndo(snap){undoSnap=snap||null;updUndo()}
+function doUndo(){
+  if(!undoSnap){toast('Nothing to undo');return}
+  let raw=null;try{raw=JSON.parse(undoSnap)}catch(e){}
+  undoSnap=null;
+  if(!raw||!applyStoredState(raw,false)){updUndo();toast('Could not undo');return}
+  const shardsInp=$('shards'),curInp=$('cur');if(shardsInp)shardsInp.value=S.shards?String(S.shards):'';if(curInp)curInp.value=S.cur?String(Math.floor(S.cur)):'';
+  syncLive();render();closeSheet();toast('Restored previous setup');
+}
+function svClick(key){
+  const now=Date.now(),last=svLast[key]||0;svLast[key]=now;
+  if(now-last<=500){
+    svLast[key]=0;saves[key]=shareLink(encodeState());const ok=saveSaves();
+    const f=$('ex-load');if(f)f.value=saves[key];
+    toast(ok?'saved as '+SV_LABEL[key]:'Could not save setup');return;
+  }
+  if(!saves[key]){toast(key==='prev'?'Export a setup first':'Double click to save a setup first.');return}
+  const f=$('ex-load');
+  if(f){f.value=saves[key];updLoad();if(f.scrollIntoView)f.scrollIntoView({block:'center'})}
+  toast(SV_LABEL[key]+' link pasted');
+}
 /* ======== EXPORT POPUP ======== */
 const EXPORT_SVG='<svg viewBox="0 0 18 16" fill="#fff" shape-rendering="crispEdges"><rect x="12" y="0" width="5" height="1"/><rect x="11" y="1" width="7" height="1"/><rect x="1" y="2" width="8" height="1"/><rect x="14" y="2" width="4" height="1"/><rect x="0" y="3" width="9" height="1"/><rect x="13" y="3" width="5" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="12" y="4" width="6" height="1"/><rect x="0" y="5" width="2" height="1"/><rect x="11" y="5" width="3" height="1"/><rect x="16" y="5" width="2" height="1"/><rect x="0" y="6" width="2" height="1"/><rect x="10" y="6" width="3" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="0" y="7" width="2" height="1"/><rect x="9" y="7" width="3" height="1"/><rect x="0" y="8" width="2" height="1"/><rect x="8" y="8" width="3" height="1"/><rect x="14" y="8" width="2" height="1"/><rect x="0" y="9" width="2" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="14" y="9" width="2" height="1"/><rect x="0" y="10" width="2" height="1"/><rect x="14" y="10" width="2" height="1"/><rect x="0" y="11" width="2" height="1"/><rect x="14" y="11" width="2" height="1"/><rect x="0" y="12" width="2" height="1"/><rect x="14" y="12" width="2" height="1"/><rect x="0" y="13" width="2" height="1"/><rect x="14" y="13" width="2" height="1"/><rect x="0" y="14" width="16" height="1"/><rect x="1" y="15" width="14" height="1"/></svg>';
 $('export-btn').innerHTML=EXPORT_SVG;
@@ -1293,7 +1327,9 @@ function exportSheet(){const x=S.ex,tg=(id,on,label)=>`<button class="mini ${on?
  return `<div class="ex-l">Load</div><div class="ex-line"><input id="ex-load" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Load string"><button class="btn sq" id="ex-img" aria-label="Load from image">${IMGICON}</button><button class="btn" id="ex-load-btn">Load</button></div><input type="file" id="ex-file" accept="image/png,.png" hidden>
 <p class="note ex-hint">Can also input the link from <a href="https://drallieiv.github.io/NecroMerger-Inventor/" target="_blank" rel="noopener noreferrer">Drallieiv Helper</a>.</p>
 <div class="ex-l">Current</div><div class="ex-line"><input id="ex-cur" type="text" readonly value="${shareLink(encodeState())}" aria-label="Current link"><button class="btn" id="ex-copy">Copy</button></div>
-<div class="ex-l">Export</div><div class="ex-mode"><button class="mini" id="ex-mode" aria-pressed="${leg}">${leg?'Legendaries':'Experiments'}</button></div>
+<div class="ex-l">Saves</div><div class="sv-grid"><button class="mini" data-sv="s1">Setup-1</button><button class="mini" data-sv="s2">Setup-2</button><button class="mini" data-sv="s3">Setup-3</button><button class="mini" data-sv="prev">Previous Export</button></div>
+<p class="note sv-hint">Single click to paste setup link. Double click to save current setup.</p>
+<div class="ex-l">Export</div><div class="ex-mode"><button class="mini" id="ex-mode" aria-pressed="${leg}"><span class="${leg?'ex-m-off':'ex-m-on'}">Experiments</span><span class="ex-m-sep"> / </span><span class="${leg?'ex-m-on':'ex-m-off'}">Legendaries</span></button></div>
 <div class="ex-grid">${toggles}</div>
 <div class="ex-act"><button class="btn" id="ex-png">Export to PNG</button></div>`}
 
@@ -1485,7 +1521,7 @@ async function loadFromFile(f){
   let s=null;try{const buf=new Uint8Array(await f.arrayBuffer());s=readTextChunk(buf,'TimeTravel')}catch(e){}
   if(!s&&f.name&&/^NM-(?:TimeTravel|TTP-(?:LEG|EXP))-[A-Za-z0-9_-]{3,300}\.png$/i.test(f.name))s=f.name;
   if(!s){toast('No save data found in this image');return false}
-  const r=loadAny(s);if(r){closeSheet();toast(r==='helper'?'Planner updated':'Loaded');return true}
+  const snap=JSON.stringify(S),r=loadAny(s);if(r){setUndo(snap);closeSheet();toast(r==='helper'?'Planner updated':'Loaded');return true}
   toast('Invalid save data');return false}
 (function(){const dz=document.createElement('div');dz.id='dropzone';dz.hidden=true;dz.textContent='Drop a Time-Travel PNG to load it';document.body.appendChild(dz);let depth=0;
   const has=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
@@ -1554,15 +1590,16 @@ function effSheet(){
   const groupRow=g=>{const items=LEG.filter(l=>l.grp===g&&(st?STN.some(s=>s.leg===l.id):runeCostOf(l.id))).map(card);if(!items.length)return '';return `<div class="lc-row">${items.join('')}</div>`};
   const header=`<div class="infotxt"><div class="popline">Tare: sets counts to zero, shows (Pending/Total)</div><div class="popline">${S.tm.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.'}</div></div>
   <div class="poprow"><button class="mini popeff" id="pop-eff" aria-pressed="${S.tm.eff?'true':'false'}">${S.tm.eff?'Effective costs':'Base costs'}</button><button class="mini" id="pop-view">${st?'Stations':'Legendaries'}</button></div>`;
+  const credits=`<div class="actions credits info-credits"><a class="btn" href="https://necromerger.wiki.gg/wiki/The_Inventor" target="_blank" rel="noopener noreferrer">Wiki</a><a class="btn" id="helper-link" href="${helperUrl()}" target="_blank" rel="noopener noreferrer">Drallieiv Helper</a><a class="btn" href="https://docs.google.com/spreadsheets/d/1Ug5sJjNoo6mfVeCaRA4wmGCiYNOfYy8OiheXtA-aV3E/edit?usp=sharing" target="_blank" rel="noopener noreferrer">UncleMumble Calculator</a></div>`;
   const coreGroups=GROUP_IDS.filter(g=>g!==LAST_GROUP).map(groupRow).filter(Boolean).join('');
   if(st){
     const byId=id=>{const l=LEG.find(x=>x.id===id);return l&&STN.some(s=>s.leg===id)?card(l):''};
     return header+coreGroups+
-      `<div class="lc-row station-grid-last has-fp">${byId('singularity')}${byId('binary')}${byId('tercet')}</div>`;
+      `<div class="lc-row station-grid-last has-fp">${byId('singularity')}${byId('binary')}${byId('tercet')}</div>`+credits;
   }
   const legendaryCard=id=>{const l=LEG.find(x=>x.id===id);return l?card(l):''};
   return header+coreGroups+
-    `<div class="lc-row station-grid-last has-fp">${legendaryCard('singularity')}${legendaryCard('binary')}${legendaryCard('tercet')}</div>`;
+    `<div class="lc-row station-grid-last has-fp">${legendaryCard('singularity')}${legendaryCard('binary')}${legendaryCard('tercet')}</div>`+credits;
 }
 
 const HACK_TIERS=[{cost:50,e:'+0 » +1'},{cost:150,e:'+1 » +2'},{cost:300,e:'+2 » +3'}];
@@ -1592,7 +1629,7 @@ placeBar();deskMQ.addEventListener('change',()=>{placeBar();placeTabs();render()
 restoreStoredState();
 // restore inputs from validated stored state unless a hash will override them
 {const shardsInp=$('shards'),curInp=$('cur');if(shardsInp)shardsInp.value=S.shards?String(S.shards):'';if(curInp)curInp.value=S.cur?String(Math.floor(S.cur)):'';}
-if(location.hash.length>1&&location.hash.length<=4096){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){h=''}const before=encodeState();if(loadAny(h)&&encodeState()!==before)setTimeout(()=>toast('Loaded from link'),400)}
+if(location.hash.length>1&&location.hash.length<=4096){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){h=''}const before=encodeState(),snap=JSON.stringify(S);if(loadAny(h)&&encodeState()!==before){setUndo(snap);setTimeout(()=>toast('Loaded from link'),400)}}
 render();
 </script>
 <div id="ex-leg-host" aria-hidden="true"><div class="frame tmleg" id="ex-leg-card"></div></div>

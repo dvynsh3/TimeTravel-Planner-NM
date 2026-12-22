@@ -3,6 +3,33 @@
 All notable changes to **Time-Travel Planner** are documented here.
 Newest first. Dates are IST.
 
+## [v2.1.7] - 2026-12-22
+
+**Save slots and a one-level undo in the Save and Export popup, the `Experiments / Legendaries` mode label, and community links moved into the Information popup.** Shard costs, runes, formulas and share strings are unchanged.
+
+### Added
+
+- **Save and Export popup** (renamed from Export). A new **Saves** section sits before the Export controls with four buttons — `Setup-1`, `Setup-2`, `Setup-3` and `Previous Export` — followed by `Single click to paste setup link. Double click to save current setup.`
+  - Single click pastes that slot's saved link into the Load box and shows `setup-1 link pasted` (or `setup-2`, `setup-3`, `previous export link pasted`); it does not load until **Load** is clicked.
+  - A second click within 500 ms (double click / double tap) saves the current setup into that slot, shows `saved as setup-1` (or `saved as previous export`) and leaves the new link in the Load box. This paste-then-save gesture keeps single clicks instant on phones.
+  - Clicking a slot with nothing saved shows `Double click to save a setup first.`; clicking `Previous Export` before any export shows `Export a setup first.`
+  - `Previous Export` updates to the current link whenever **Export to PNG** is clicked; double-clicking it saves the current setup there as well.
+  - Slots persist in this browser's local storage under `inventorPlanner.saves.v1` as full share links. This is a separate key: `inventorPlanner.v1`, the save format and share strings are untouched.
+- **Undo button** at the top right of the Save and Export popup header, styled like the additional-shards undo in the Spender. It restores the complete app state from before the last load: the popup's Load button (pasted, saved-slot or helper link), a PNG loaded by picker, drop or filename, and opening a shared link that replaces the stored setup on start-up. It works once per load (clears after use) and lives in memory only, so a reload clears it.
+
+### Changed
+
+- **Export mode button** now reads `Experiments / Legendaries`: the selected mode is white and the other mode plus the `/` are grey. Clicking anywhere on the button still switches modes.
+- **Community links** (`Wiki`, `Drallieiv Helper`, `UncleMumble Calculator`) moved from the footer to the bottom of the Information popup, in both its Legendaries and Stations views, as compact single-line buttons with more space above them. The footer keeps the `Costs and formulas from the NecroMerger wiki & community tools.` line, which now sits closer to the bottom bar on mobile.
+- **Popup hints:** `Single click to paste setup link. Double click to save current setup.` now uses the same font size (14 px) as `Can also input the link from Drallieiv Helper.`
+- **Service worker cache** bumped `time-travel-planner-v2.1.6` → `time-travel-planner-v2.1.7`. No shard-cost, formula, rune, Group 5, security, storage-key, save-format or shared-link schema change. Format-v8 reading / format-v9 output and `inventorPlanner.v1` are unchanged.
+
+### Verification
+
+- Extracted application + service-worker syntax and manifest JSON checks.
+- Chromium checks on 2026-12-22: Save and Export popup shows the Saves section before Export with the four buttons and helper line; empty Setup slot shows `Double click to save a setup first.` and empty Previous Export shows `Export a setup first.`; two quick clicks save (`saved as setup-1`) and persist in `inventorPlanner.saves.v1`; a single click pastes the saved link into the Load box (`setup-1 link pasted`) without loading; Load restores that setup; Previous Export updates on Export to PNG and pastes/saves with `previous export link pasted` / `saved as previous export`; undo is enabled after a load and restores the prior plan, shards, live flag, TM level/feats/other/leg/tare/inv/stn and hash, including after a PNG-file load, a helper-link load and a shared link opened on start-up (which also restores the stored state); undo clears after use; mode button reads `Experiments / Legendaries` with the selected side white and the other side and `/` grey, and toggles from any part of the button; the save helper line and the Drallieiv Helper line are both 14 px; the footer has no community buttons, keeps the note and at 488 px the note sits 1–2 px above the bottom bar (checked at 320–430 px frames too); the Information popup has the three compact single-line links at the bottom in both views (one row at 320–488 px, 28 px above them) with the helper link matching `helperUrl()`; save slots reload from local storage; in a 390 px-wide frame the popup fits and single-click paste / two-click save behave the same; no console errors.
+- **Not verified:** Firefox / Safari / iOS / Android hardware (including real-device double-tap timing), actual NecroMerger purchase checks, fresh GitHub Pages deployment. v2.1.6 checks are not claimed as retested in v2.1.7 except the checks listed here.
+
 ## [v2.1.6] - 2026-12-14
 
 **Tare wording now says Pending/Total, and the legendaries PNG carries the same reminder under its runes card.** Shard costs, rune costs, saved data and share links are unchanged.
