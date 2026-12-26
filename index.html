@@ -583,6 +583,62 @@ html,body,#rightcol{overflow-anchor:none}
 .cost-col .rv{justify-content:center;min-width:0;white-space:nowrap;font-size:13px;gap:2px}
 .cost-col .rv img{width:14px;height:14px;flex:none}
 .cost-divider{color:var(--muted);font-weight:700;align-self:center;padding:0 1px}
+
+/* ===== v2.2.0: breakdown switch, rune breakdown, legend sprite, footer, credits, bar pages ===== */
+.sheet-head.switchable{cursor:pointer}
+.sheet-head.switchable .sheet-act{cursor:default}
+.sheet-head.rb-head{padding-bottom:18px}
+.bd-switch{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:3px 6px;border:2px solid var(--edge-d);background:var(--panel);border-radius:6px}
+.bd-switch img{width:22px;height:22px;display:block;image-rendering:pixelated}
+.bd-switch img.off{filter:grayscale(1) brightness(.55);opacity:.45}
+.bd-switch:active{background:var(--green-d);border-color:var(--green)}
+.rb-top .rgrid{margin-bottom:8px}
+.rb-top .rc{cursor:default}
+.rb-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.rb-intro{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.35}
+.rb-sec{margin-top:14px;padding-top:10px;border-top:1px dashed #ffffff26}
+.rb-h{display:flex;align-items:center;gap:6px;margin:0 0 2px;color:var(--gold);font-size:18px;font-weight:700}
+.rb-h img{width:24px;height:24px;image-rendering:pixelated;flex:none;display:block}
+.rb-sh{font-size:15px;font-weight:700;color:#fff;margin:8px 0 2px}
+.rb-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 12px;border-bottom:1px dashed #ffffff26;font-size:16px;color:var(--muted)}
+.rb-row .v{white-space:nowrap;font-weight:700}
+.rb-row.mut{color:var(--muted)}
+.rb-leg{display:flex;flex-direction:column;gap:1px;padding:6px 0 6px 12px;border-bottom:1px dashed #ffffff26;font-size:16px;color:var(--muted)}
+.rb-leg-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rb-leg-top .net{font-weight:700;white-space:nowrap}
+.rb-leg-sub{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.25;font-style:italic;color:#9c8cb3}
+.rb-leg-sub .tv{white-space:nowrap;font-weight:600}
+.rb-total{display:flex;justify-content:space-between;gap:10px;margin-top:2px;padding:7px 0 2px;color:#fff;font-size:16px;font-weight:700}
+.rb-total .v{white-space:nowrap}
+.rb-neg{color:#a89cbc}
+.lg-sprite{padding:0;border:0;background:none;display:block;line-height:0;cursor:pointer}
+.lg-sprite img{width:64px;height:64px;display:block;image-rendering:pixelated;filter:brightness(0) opacity(.45)}
+.tile.own .lg-sprite img{filter:none}
+.lc-row .lc.leg-hl{background:#5a2f7a}
+.foot-info{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:16px;line-height:1.3;text-align:center;cursor:pointer}
+.foot-info:hover{filter:none}
+.info-credits{width:100%;flex-wrap:nowrap;justify-content:stretch;gap:6px;margin-top:28px}
+.info-credits .btn{flex:0 1 auto;min-width:0;white-space:nowrap;padding:5px 2px}
+.info-credits .btn:nth-child(1){flex:4 1 0}
+.info-credits .btn:nth-child(2){flex:15 1 0}
+.info-credits .btn:nth-child(3){flex:22 1 0}
+.bb-tm{display:block;position:relative;overflow:hidden;padding:0}
+.bbtm-view{position:relative;width:100%;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bbtm-pg{transition:transform .22s ease}
+.bbtm-p1{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px}
+.bbtm-p2{position:absolute;inset:0;display:flex;align-items:stretch;justify-content:space-between;gap:4px;padding:4px;transform:translateX(100%)}
+#bb-tm.p2 .bbtm-p1{transform:translateX(-100%)}
+#bb-tm.p2 .bbtm-p2{transform:translateX(0)}
+.bbt-r{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;background:#12051e;border:2px solid var(--edge-d);border-radius:5px}
+.bbt-r img{width:24px;height:24px;display:block;image-rendering:pixelated;pointer-events:none;-webkit-user-drag:none}
+.bbt-r b{font-size:15px;line-height:1.05;white-space:nowrap;color:#fff}
+.bbt-r b.neg{color:#a89cbc}
+.bbt-dots{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);display:flex;align-items:center;gap:0;padding:0 4px;border-radius:999px;background:#0b0614c4;z-index:4;transition:opacity .25s ease}
+#bb-tm.dots-off .bbt-dots{opacity:0;pointer-events:none}
+.bbt-dot{position:relative;width:10px;height:15px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.bbt-dot::before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:#ffffff6b;transition:background .15s}
+.bbt-dot.on::before{background:#fff}
+.bbt-dot::after{content:"";position:absolute;left:-3px;right:-3px;top:-5px;bottom:-5px}
 </style>
 </head>
 <body>
@@ -676,7 +732,7 @@ html,body,#rightcol{overflow-anchor:none}
 
   
   <footer class="foot">
-    <p class="note">Costs and formulas from the NecroMerger wiki &amp; community tools.</p>
+    <button class="foot-info" id="foot-info" type="button">Resources from the NecroMerger wiki &amp; community tools.</button>
   </footer>
 </aside>
 </div>
@@ -688,13 +744,16 @@ html,body,#rightcol{overflow-anchor:none}
   <div id="bb-extra" class="note" style="text-align:right"></div>
 </div>
 <div class="bb bb-tm" id="bb-tm" hidden>
-  <div class="bbh"><img class="px" id="bbt-lich" alt=""><div class="t"><small>Legendaries</small><b id="bbt-leg">100%</b></div></div>
-  <div class="bbh r"><div class="t"><small>Time Shards</small><b id="bbt-shards">0</b></div><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAFVBMVEUAAAD29PP4d/y8Nr5/OpUpNm8MH0SLXKG6AAAAAXRSTlMAQObYZgAAAINJREFUeNqNzUUCAjEAQ1Ea6f2PTEaDM3/5Urldz0ufkBjDr0qs0W9KkC9DHsCmkFwn4uC6iLMDIomMvwzEljK4L8HmQGK8Nwxayv8D8adBS4h/Gtin+oVS1GbC7BcJkJeI12F3anaQtLnKccapRctLxuY7t8m4XjmZ8XKbjJbbrF7oDsQlBDQDD/iFAAAAAElFTkSuQmCC" alt=""></div>
+  <div class="bbtm-view" id="bbtm-view">
+    <div class="bbtm-pg bbtm-p1" id="bbtm-p1"><div class="bbh"><img class="px" id="bbt-lich" alt=""><div class="t"><small>Legendaries</small><b id="bbt-leg">100%</b></div></div><div class="bbh r"><div class="t"><small>Time Shards</small><b id="bbt-shards">0</b></div><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAFVBMVEUAAAD29PP4d/y8Nr5/OpUpNm8MH0SLXKG6AAAAAXRSTlMAQObYZgAAAINJREFUeNqNzUUCAjEAQ1Ea6f2PTEaDM3/5Urldz0ufkBjDr0qs0W9KkC9DHsCmkFwn4uC6iLMDIomMvwzEljK4L8HmQGK8Nwxayv8D8adBS4h/Gtin+oVS1GbC7BcJkJeI12F3anaQtLnKccapRctLxuY7t8m4XjmZ8XKbjJbbrF7oDsQlBDQDD/iFAAAAAElFTkSuQmCC" alt=""></div></div>
+    <div class="bbtm-pg bbtm-p2" id="bbtm-p2"><div class="bbt-r" data-bb-r="ice"><img class="px" src="" alt=""><b id="bbt-r-ice">0</b></div><div class="bbt-r" data-bb-r="poison"><img class="px" src="" alt=""><b id="bbt-r-poison">0</b></div><div class="bbt-r" data-bb-r="blood"><img class="px" src="" alt=""><b id="bbt-r-blood">0</b></div><div class="bbt-r" data-bb-r="moon"><img class="px" src="" alt=""><b id="bbt-r-moon">0</b></div><div class="bbt-r" data-bb-r="death"><img class="px" src="" alt=""><b id="bbt-r-death">0</b></div><div class="bbt-r" data-bb-r="cosmic"><img class="px" src="" alt=""><b id="bbt-r-cosmic">0</b></div></div>
+  </div>
+  <div class="bbt-dots" id="bbt-dots"><button class="bbt-dot on" type="button" data-bbp="0" aria-label="Show legendaries and Time Shards" aria-pressed="true"></button><button class="bbt-dot" type="button" data-bbp="1" aria-label="Show runes needed" aria-pressed="false"></button></div>
 </div></div>
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-bg" id="sheet-bg"></div>
   <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div class="sheet-head"><b id="sheet-title"></b><span class="sheet-act"><button class="rs" id="ex-undo" aria-label="Undo last load" hidden></button><button class="xbtn" id="sheet-x" aria-label="Close"></button></span></div>
+    <div class="sheet-head" id="sheet-head"><b id="sheet-title"></b><span class="sheet-act"><button class="rs" id="ex-undo" aria-label="Undo last load" hidden></button><button class="bd-switch" id="bd-switch" aria-label="Switch breakdown" hidden></button><button class="xbtn" id="sheet-x" aria-label="Close"></button></span></div>
     <div id="sheet-body"></div>
   </div>
 </div>
@@ -1012,10 +1071,34 @@ function capSheet(){
 }
 
 /* sheet (bottom dropdown) */
-let sheetFn=null;
+let sheetFn=null,bdView='shard';
+let popEffTouched=false,popEffVal=false,popTareTouched=false,popTareVal=false;
+const popEff=()=>popEffTouched?popEffVal:!!S.tm.eff;
+const popTarePref=()=>popTareTouched?popTareVal:!!S.tm.tared;
+const popTareOn=()=>!!S.tm.tared&&popTarePref();
+const bdTitle=()=>bdView==='rune'?'Rune Breakdown':'Time Shard Breakdown';
+function breakdownSheet(){return bdView==='rune'?runeBreakdownHTML():breakdownHTML()}
+function syncSheetHead(){
+  const sw=$('bd-switch'),hd=$('sheet-head'),on=sheetFn===breakdownSheet;
+  sw.hidden=!on;hd.classList.toggle('switchable',on);hd.classList.toggle('rb-head',on&&bdView==='rune');
+  if(on){
+    sw.innerHTML=`<img class="${bdView==='rune'?'':'off'}" src="${IMG.rune_ice}" alt=""><img class="${bdView==='rune'?'off':''}" src="${SHARD}" alt="">`;
+    sw.setAttribute('aria-label',bdView==='rune'?'Switch to Time Shard Breakdown':'Switch to Rune Breakdown');
+    $('sheet-title').textContent=bdTitle();
+  }
+}
+function toggleBreakdown(){
+  if(sheetFn!==breakdownSheet)return;
+  bdView=bdView==='rune'?'shard':'rune';
+  syncSheetHead();
+  $('sheet-body').innerHTML=sheetFn();
+  $('sheet-body').parentElement.scrollTop=0;
+  if(typeof fitNames==='function')fitNames();
+}
 function openSheet(title,fn){sheetFn=fn;$('sheet-title').textContent=title;$('sheet-body').innerHTML=fn();$('sheet').hidden=false;if(typeof fitNames==='function')fitNames();document.body.classList.add('lock');updUndo();
+  syncSheetHead();
   $('sheet-body').parentElement.scrollTop=0;const sel=$('sheet-body').querySelector('.opt.sel');if(sel)sel.scrollIntoView({block:'center'})}
-function closeSheet(){$('sheet').hidden=true;document.body.classList.remove('lock');sheetFn=null;updUndo()}
+function closeSheet(){$('sheet').hidden=true;document.body.classList.remove('lock');sheetFn=null;syncSheetHead();updUndo()}
 const gateRow=()=>spoilersOpen?`<button class="opt gate-opt" data-spoil="0"><span>Hide Level 100+ spoilers</span></button>`:`<button class="opt gate-opt" data-spoil="1">${WARN}<span>Show Level 100+ spoilers</span></button>`;
 function levelSheet(){
   const list=TM_LEVELS.filter(l=>l<=100||spoilersOpen);
@@ -1047,6 +1130,51 @@ function breakdownHTML(){
   return h;
 }
 
+/* Rune Breakdown (popup-local Base/Effective and Tare state) */
+function rbFullCost(id,k,n,eff){
+  n=+n||0;if(n<=0)return 0;
+  if(id==='tercet')return tercetGrossCost(n,prismCycle())[k]||0;
+  const c=runeCostOf(id)[k]||0;if(!c)return 0;
+  const f=eff?(stationCredit(id)[k]||0):0;
+  return n*c-(n-1)*f;
+}
+const rbHasRune=(id,k)=>id==='tercet'?((tercetGrossCost(1,prismCycle())[k]||0)>0):((runeCostOf(id)[k]||0)>0);
+function runeBreakdownHTML(){
+  const pe=popEff(),pt=popTareOn(),tr=pt?(S.tm.tare||{}):{};
+  const rn=runesNeeded(pe,tr),inv=S.tm.inv||{},sn=S.tm.stn||{};
+  let h=`<p class="rb-intro">Individual rune costs required to make the pending legendaries.</p>
+  <div class="rb-top"><div class="rgrid">${RUNES.map(([k,n])=>`<div class="rc" title="${n}">${runeImg(k)}<b class="${rn[k]<0?'neg':''}">${fmtRune(rn[k])}</b></div>`).join('')}</div>
+  <div class="rb-bar"><button class="mini ${pe?'on':''}" id="rb-eff" aria-pressed="${pe?'true':'false'}">${pe?'Effective costs':'Base costs'}</button>${S.tm.tared?`<span class="rbtns"><button class="mini ${pt?'on':''}" id="rb-tare" aria-pressed="${pt?'true':'false'}">Tare</button></span>`:''}</div></div>`;
+  RUNES.forEach(([k,label])=>{
+    const stockRows=[],planRows=[];
+    if(pe){
+      const iv=Math.max(0,Math.floor(inv[k]||0));
+      if(iv)stockRows.push(`<div class="rb-row"><span>Input Runes</span><span class="v">${fmtRune(iv)}</span></div>`);
+      STN.forEach(s=>{
+        const count=s.id==='floatingprism'?prismOwnedCount():(sn[s.id]?1:0);
+        if(!count)return;
+        const v=(stnCost(s)[k]||0)*count;
+        if(v)stockRows.push(`<div class="rb-row"><span>${s.name}${count>1?' x'+count:''}</span><span class="v">${fmtRune(v)}</span></div>`);
+      });
+    }
+    LEG.forEach(l=>{
+      if(!rbHasRune(l.id,k))return;
+      const n=S.tm.leg[l.id]|0,t=pt?(tr[l.id]|0):0;
+      const fullN=rbFullCost(l.id,k,n,pe),net=netRune(l.id,k,n,t,pe),tared=fullN-net;
+      if(n>0||t>0)planRows.push({l,n,t,fullN,tared,net});
+    });
+    const shLabel=pe?'Current Runes':'Current Runes Not Considered';
+    const stockHTML=pe?(stockRows.length?stockRows.join(''):'<div class="rb-row mut"><span>None</span></div>'):'';
+    h+=`<div class="rb-sec" data-rune="${k}"><div class="rb-h">${runeImg(k)}${label} Runes</div><div class="rb-sh">${shLabel}</div>${stockHTML}<div class="rb-sh">Legendaries</div>`;
+    if(!planRows.length)h+='<div class="rb-row mut"><span>None</span></div>';
+    else planRows.forEach(x=>{
+      const taredLine=x.t>0&&x.tared?`<div class="rb-leg-sub"><span>Tared: ${x.l.name} x${x.t}</span><span class="tv">-${fmtRune(Math.abs(x.tared))}</span></div>`:'';
+      h+=`<div class="rb-leg"><div class="rb-leg-top"><span class="nm">${x.l.name} x${x.n}</span><span class="net">${fmtRune(x.fullN)}</span></div>${taredLine}</div>`;
+    });
+    h+=`<div class="rb-total"><span>${label} Rune Total</span><span class="v${rn[k]<0?' rb-neg':''}">${fmtRune(rn[k])}</span></div></div>`;
+  });
+  return h;
+}
 
 /* runes needed (base costs from the community sheet's Rune Planner) */
 const RUNES=[['ice','Ice'],['poison','Poison'],['blood','Blood'],['moon','Moon'],['death','Death'],['cosmic','Cosmic']];
@@ -1094,7 +1222,7 @@ const fmtRune=n=>{const s=full(n);return s.length>6?(n<0?'-':'')+short(Math.abs(
 const tareActive=()=>!!S.tm.tared;
 
 /* legendaries card (built once, then updated in place so typing never loses focus) */
-function tile(l){return `<div class="tile" id="lg-t-${l.id}"><img class="px" src="${IMG['leg_'+l.id]}" alt=""><div class="tn">${l.name}</div><div class="tb">${l.max===1?`+${l.first}%`:`+${l.first}% / +${l.extra}%`}</div>
+function tile(l){return `<div class="tile" id="lg-t-${l.id}"><button class="lg-sprite" type="button" data-leg-info="${l.id}" aria-label="About ${l.name}"><img class="px" src="${IMG['leg_'+l.id]}" alt=""></button><div class="tn">${l.name}</div><div class="tb">${l.max===1?`+${l.first}%`:`+${l.first}% / +${l.extra}%`}</div>
  <div class="tc" id="lg-c-${l.id}" title="Time Shards the next ${l.name} will give"></div>
  <div class="ctr"><button class="cb" data-leg="${l.id}" data-d="-1" aria-label="Remove one ${l.name}">${MINUS}</button><div class="cnw"><input class="cn" id="lg-n-${l.id}" data-leg="${l.id}" inputmode="numeric" autocomplete="off" value="0" aria-label="${l.name} count"><span class="cy" id="lg-y-${l.id}"></span></div><button class="cb" id="lg-p-${l.id}" data-leg="${l.id}" data-d="1" aria-label="Add one ${l.name}">${PLUS}</button></div></div>`}
 function buildLeg(){
@@ -1137,7 +1265,7 @@ function updateTM(){
   lg.groups.forEach(g=>{$('lg-g-'+g.g).classList.toggle('on',g.done);
     for(let i=0;i<3;i++)$(`lg-d-${g.g}-${i}`).classList.toggle('on',i<g.owned);
     $('lg-s-'+g.g).innerHTML=g.done?`${t.hack>0?`<b class="gn">${g.claims}/${g.cap}</b>`:CHECK}<span>Set +${g.bonus}%</span>`:`<span>All 3: +${GROUP_SET[g.g]}%</span>`});
-  const rn=runesNeeded();RUNES.forEach(([k])=>{const el=$('rn-v-'+k);el.textContent=fmtRune(rn[k]);el.classList.toggle('neg',rn[k]<0)});
+  const rn=runesNeeded();RUNES.forEach(([k])=>{const el=$('rn-v-'+k);el.textContent=fmtRune(rn[k]);el.classList.toggle('neg',rn[k]<0);const br=$('bbt-r-'+k);if(br){br.textContent=fmtRune(rn[k]);br.classList.toggle('neg',rn[k]<0)}});
   $('rn-tare').classList.toggle('on',ta);$('rn-tare').setAttribute('aria-pressed',ta?'true':'false');
   $('rn-eff').textContent=t.eff?'Effective costs':'Base costs';$('rn-eff').setAttribute('aria-pressed',t.eff?'true':'false');
   $('rn-mode').textContent=(ta?'Tare: sets counts to zero, shows (Pending/Total)\n':'')+(t.eff?'Minus current runes, stations and free stations':'Total runes for selected legendaries.');fitMode();
@@ -1157,6 +1285,50 @@ function updateTM(){
 $('sheet-x').innerHTML=XICON;$('ex-undo').innerHTML=UNDO;
 buildLeg();
 $('bbt-lich').src=IMG.leg_lich;
+let barPage=0,bbpStart=null,barDotsTimer=0;
+function revealBarDots(){
+  const b=$('bb-tm'),d=$('bbt-dots');if(!b||!d)return;
+  clearTimeout(barDotsTimer);barDotsTimer=0;
+  b.classList.remove('dots-off');d.inert=false;d.removeAttribute('aria-hidden');
+  if(barPage===1)barDotsTimer=setTimeout(()=>{
+    if(barPage!==1)return;
+    b.classList.add('dots-off');d.inert=true;d.setAttribute('aria-hidden','true');
+  },3000);
+}
+function setBarPage(p){
+  barPage=Math.max(0,Math.min(1,+p||0));
+  const b=$('bb-tm');if(!b)return;
+  b.classList.toggle('p2',barPage===1);
+  $('bbt-dots').querySelectorAll('.bbt-dot').forEach(d=>{const on=+d.dataset.bbp===barPage;d.classList.toggle('on',on);d.setAttribute('aria-pressed',on?'true':'false')});
+  revealBarDots();
+}
+RUNES.forEach(([k])=>{const im=document.querySelector(`[data-bb-r="${k}"] img`);if(im)im.src=IMG['rune_'+k]});
+{
+  const view=$('bbtm-view');
+  view.addEventListener('dragstart',e=>e.preventDefault());
+  view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;bbpStart={x:e.clientX,y:e.clientY,id:e.pointerId};if(barPage===1)revealBarDots();try{view.setPointerCapture(e.pointerId)}catch(_){}});
+  const end=e=>{if(!bbpStart||e.pointerId!==bbpStart.id)return;const dx=e.clientX-bbpStart.x,dy=e.clientY-bbpStart.y;bbpStart=null;if(Math.abs(dx)>=30&&Math.abs(dx)>Math.abs(dy))setBarPage(barPage+(dx<0?1:-1))};
+  view.addEventListener('pointerup',end);
+  view.addEventListener('pointercancel',()=>{bbpStart=null});
+  // desktop trackpad / horizontal wheel swipe
+  const strip=document.querySelector('.bar-bottom');
+  let wAcc=0,wLast=0,wLock=0;
+  strip.addEventListener('wheel',e=>{
+    const tm=$('bb-tm');if(!tm||tm.hidden)return;
+    let dx=e.deltaX,dy=e.deltaY;
+    if(e.shiftKey&&Math.abs(dx)<Math.abs(dy)){dx=dy;dy=0}
+    if(e.deltaMode===1){dx*=16;dy*=16}else if(e.deltaMode===2){dx*=400;dy*=400}
+    if(!dx||Math.abs(dx)<=Math.abs(dy))return;
+    e.preventDefault();
+    if(barPage===1)revealBarDots();
+    const now=performance.now();
+    if(now-wLast>160){wAcc=0}
+    wLast=now;
+    if(now<wLock){wAcc=0;return}
+    wAcc+=dx;
+    if(Math.abs(wAcc)>=36){setBarPage(barPage+(wAcc>0?1:-1));wLock=now+320;wAcc=0}
+  },{passive:false});
+}
 const oi=$('tm-in-other');
 const fitOther=()=>{oi.style.width=Math.max(1,oi.value.length)+'ch'};
 oi.addEventListener('input',()=>{fitOther();const v=parseFloat(oi.value.replace(',','.'));S.tm.other=isFinite(v)&&v>=0?v:0;updateTM();save()});
@@ -1174,6 +1346,8 @@ document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classLis
 document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('cn')){const id=e.target.dataset.leg;e.target.value=(S.tm.leg[id]|0)-(tareActive()?((S.tm.tare||{})[id]|0):0)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetFn)closeSheet();if(e.key==='Enter'&&e.target.id==='ex-load')$('ex-load-btn').click()});
 $('sheet-bg').onclick=closeSheet;$('sheet-x').onclick=closeSheet;
+$('bd-switch').onclick=e=>{e.stopPropagation();toggleBreakdown()};
+$('sheet-head').addEventListener('click',e=>{const el=eventTarget(e);if(el&&el.closest('button'))return;if(sheetFn===breakdownSheet)toggleBreakdown()});
 document.addEventListener('change',e=>{if(e.target.id==='bd-inc'){S.incCur=e.target.checked;updateTM();save();if(sheetFn)$('sheet-body').innerHTML=sheetFn();renderSpend()}});
 document.addEventListener('click',ev=>{
   const el=eventTarget(ev),t=el&&el.closest('button');
@@ -1181,6 +1355,10 @@ document.addEventListener('click',ev=>{
   const fpCard=el&&el.closest('[data-stn-fp]');
   if(!t){if(fpCard&&!(el&&el.closest('input'))){toggleFloatingPrism();}return}
   if(fpCard&&!(el&&el.closest('input'))&&!(el&&el.closest('.fp-arrow'))){toggleFloatingPrism();return}
+  if(t.dataset.legInfo){openLegInfo(t.dataset.legInfo);return}
+  if(t.id==='foot-info'){openFootInfo();return}
+  if(t.dataset.bbp!==undefined){setBarPage(+t.dataset.bbp);return}
+  if(t.dataset.rbOpen){bdView='rune';openSheet('Rune Breakdown',breakdownSheet);return}
   if(t.id==='lv100-btn'){openSheet('Level 100+ Options',hackSheet);return}
   if(t.id==='lg-cap-btn'){openSheet('Legendaries',capSheet);return}
   if(t.dataset.tile){const k=t.dataset.tile;S.tm['tile'+k]=!tileSel(k);updateTM();save();$('sheet-body').innerHTML=sheetFn();return}
@@ -1207,7 +1385,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='add-reset'){if(S.live)return;S.live=true;syncLive();renderSpend();updateTM();save();return}
   if(t.id==='tm-b-lvl'){openSheet('Devourer Max Level',levelSheet);return}
   if(t.id==='tm-b-feats'){openSheet('Feat Tier',featsSheet);return}
-  if(t.id==='tm-b-total'){openSheet('Time Shard Breakdown',breakdownHTML);return}
+  if(t.id==='tm-b-total'){bdView='shard';openSheet('Time Shard Breakdown',breakdownSheet);return}
   if(t.id==='tm-b-leg'||t.id==='tm-up'){const el=$(t.id==='tm-up'?'view-tm':'tm-leg');
     if(t.id==='tm-up')(desk()?$('leftcol'):window).scrollTo({top:0,behavior:'smooth'});
     else{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}return}
@@ -1218,6 +1396,8 @@ document.addEventListener('click',ev=>{
   if(t.id==='rn-eff'){S.tm.eff=!S.tm.eff;updateTM();save();return}
   if(t.id==='rn-eff-info'){popView='leg';openSheet('Information',effSheet);return}
   if(t.id==='rn-tare'){if(S.tm.tared){S.tm.tared=false;S.tm.tare={}}else{S.tm.tared=true;S.tm.tare=Object.assign({},S.tm.leg)}updateTM();save();return}
+  if(t.id==='rb-eff'){const v=!popEff();popEffTouched=true;popEffVal=v;$('sheet-body').innerHTML=sheetFn();return}
+  if(t.id==='rb-tare'){if(!S.tm.tared)return;const v=!popTarePref();popTareTouched=true;popTareVal=v;$('sheet-body').innerHTML=sheetFn();return}
 });
 
 
@@ -1578,11 +1758,10 @@ function runeInvSheet(){
   const rin=RUNES.map(([k,n])=>`<label class="ri"><img class="px" src="${IMG['rune_'+k]}" alt=""><input class="rin" data-rune="${k}" inputmode="numeric" autocomplete="off" value="${inv[k]||''}" placeholder="0" aria-label="${n} runes you have"></label>`).join('');
   function renderStn(s){if(s.id==='floatingprism')return renderFloatingPrismCard(!!sn[s.id]);const c=stnCost(s),on=!!sn[s.id];return `<button class="sk stn-${s.id} ${on?'on':''}" data-stn="${s.id}" aria-pressed="${on}"><img class="px st" src="${IMG['st_'+s.id]}" alt=""><span class="sk-n">${s.name}</span><span class="sk-cs">${RUNES.filter(([k])=>c[k]).map(([k])=>`<span class="rv">${runeImg(k)}${full(c[k])}</span>`).join('')}</span></button>`}
   const renderedStn=STN.map(renderStn),splitAt=renderedStn.length-3;
-  return `<div class="bd-h" style="margin-top:0">Total Runes</div><div class="rgrid">${RUNES.map(([k])=>`<div class="rc">${runeImg(k)}<b id="it-${k}">0</b></div>`).join('')}</div>
+  return `<div class="bd-h" style="margin-top:0">Total Runes</div><div class="rgrid">${RUNES.map(([k,n])=>`<button class="rc" type="button" data-rb-open="${k}" title="${n}">${runeImg(k)}<b id="it-${k}">0</b></button>`).join('')}</div>
   <div class="bd-h">Current Runes Input</div><div class="ri-grid">${rin}</div>
-  <div class="bd-h">Current Max Level Stations</div><div class="sk-grid">${renderedStn.slice(0,splitAt).join('')}</div><div class="sk-grid station-grid-last has-fp">${renderedStn.slice(splitAt).join('')}</div>
+  <div class="bd-h">Current Max Level Stations</div><p class="note" style="margin:4px 0 6px;font-size:14px">Switch to Effective costs to see these values reflected in the rune counts.</p><div class="sk-grid">${renderedStn.slice(0,splitAt).join('')}</div><div class="sk-grid station-grid-last has-fp">${renderedStn.slice(splitAt).join('')}</div>
   <p class="note prism-cycle-note" style="margin:10px 0 0;font-size:14px">Floating Prism cost depends on the Prism cost cycle, select manually.</p>
-  <p class="note" style="margin:4px 0 0;font-size:14px">Switch to Effective costs to see these values reflected in the rune counts.</p>
   <button class="btn danger" id="inv-reset" style="margin-top:12px;width:100%">Reset</button>`}
 let popView='leg';
 function effSheet(){
@@ -1609,6 +1788,24 @@ function effSheet(){
   const legendaryCard=id=>{const l=LEG.find(x=>x.id===id);return l?card(l):''};
   return header+coreGroups+
     `<div class="lc-row station-grid-last has-fp">${legendaryCard('singularity')}${legendaryCard('binary')}${legendaryCard('tercet')}</div>`+credits;
+}
+
+let legHlTimer=0;
+function openLegInfo(id){
+  popView='leg';openSheet('Information',effSheet);
+  const body=$('sheet-body'),panel=body.parentElement,card=body.querySelector('.lc.stn-'+id);
+  if(!card)return;
+  const pr=panel.getBoundingClientRect(),cr=card.getBoundingClientRect();
+  panel.scrollTop=Math.max(0,panel.scrollTop+(cr.top-pr.top)-(panel.clientHeight-cr.height)/2);
+  body.querySelectorAll('.lc.leg-hl').forEach(el=>el.classList.remove('leg-hl'));
+  card.classList.add('leg-hl');
+  clearTimeout(legHlTimer);legHlTimer=setTimeout(()=>card.classList.remove('leg-hl'),1000);
+}
+function openFootInfo(){
+  openSheet('Information',effSheet);
+  const panel=$('sheet-body').parentElement;
+  panel.scrollTop=panel.scrollHeight;
+  requestAnimationFrame(()=>{panel.scrollTop=panel.scrollHeight});
 }
 
 const HACK_TIERS=[{cost:50,e:'+0 » +1'},{cost:150,e:'+1 » +2'},{cost:300,e:'+2 » +3'}];
